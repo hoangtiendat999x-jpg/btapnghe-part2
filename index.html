@@ -1,0 +1,3470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEIC Listening Practice | Part 2 – When &amp; Where Questions</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Be Vietnam Pro', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#091529',
+                            900: '#0f2347',
+                            800: '#163264',
+                            700: '#1e4285',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        * {
+            font-family: 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+            box-sizing: border-box;
+        }
+        /* Custom subtle scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+        .no-select {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes soundBar {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+        .sound-bar {
+            transform-origin: bottom;
+            animation: soundBar 0.75s ease-in-out infinite;
+        }
+        .sound-bar:nth-child(2) { animation-delay: 0.15s; }
+        .sound-bar:nth-child(3) { animation-delay: 0.3s; }
+        .sound-bar:nth-child(4) { animation-delay: 0.45s; }
+        .sound-bar:nth-child(5) { animation-delay: 0.2s; }
+
+        .trap-highlight {
+            background-color: #fee2e2;
+            color: #991b1b;
+            padding: 1px 4px;
+            border-radius: 4px;
+            font-weight: 600;
+            border-bottom: 1.5px solid #f87171;
+        }
+        .kw-highlight {
+            color: #0f2347;
+            font-weight: 700;
+            background-color: #dbeafe;
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen lg:h-screen flex flex-col bg-slate-50 text-slate-800 lg:overflow-hidden">
+
+    <!-- 1. HEADER CHÍNH -->
+    <header class="bg-navy-900 text-white px-4 py-3.5 lg:px-8 flex flex-wrap items-center justify-between gap-3 shadow-md shrink-0 z-30">
+        <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-blue-600/30 border border-blue-400/40 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-base sm:text-lg lg:text-xl font-extrabold tracking-wide uppercase leading-tight">
+                    TOEIC LISTENING PRACTICE
+                </h1>
+                <p class="text-blue-200 text-xs sm:text-[13px] font-medium tracking-wider uppercase mt-0.5">
+                    PART 2 – QUESTION &amp; RESPONSE
+                </p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="bg-navy-800 border border-blue-400/30 text-blue-100 text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full">
+                Practice Test 01 | When &amp; Where Questions
+            </span>
+            <button type="button" onclick="openModal('shortcuts-modal')" class="hidden sm:inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded-full transition-colors" title="Phím tắt">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                Phím tắt
+            </button>
+            <button type="button" onclick="openModal('reset-modal')" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-red-500/80 text-white text-xs font-semibold px-3 py-1.5 rounded-full transition-colors" title="Đặt lại toàn bộ tiến độ">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                Reset
+            </button>
+        </div>
+    </header>
+
+    <!-- 2. THANH ĐIỀU HƯỚNG TABS & THÔNG TIN TỔNG QUAN -->
+    <nav class="bg-white border-b border-slate-200 shadow-sm shrink-0 z-20">
+        <div class="px-4 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Mode Tabs -->
+            <div id="nav-tabs" class="flex items-center gap-2 overflow-x-auto pb-0.5 sm:pb-0">
+                <button type="button" data-view="home" onclick="handleNavSwitch('home')" class="nav-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold transition-all">
+                    Tổng quan
+                </button>
+                <button type="button" data-view="practice" onclick="handleNavSwitch('practice')" class="nav-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold transition-all">
+                    Mode 1: Practice Mode
+                </button>
+                <button type="button" data-view="test" onclick="handleNavSwitch('test')" class="nav-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold transition-all">
+                    Mode 2: Test Mode
+                </button>
+                <button type="button" data-view="results" onclick="handleNavSwitch('results')" class="nav-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold transition-all">
+                    Kết quả &amp; Thống kê
+                </button>
+            </div>
+
+            <!-- Overview Badges -->
+            <div class="hidden xl:flex items-center gap-4 text-xs font-medium text-slate-600">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-600"></span>Total: <strong class="text-slate-900">25</strong></span>
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-navy-800"></span>Questions: <strong class="text-slate-900">7–31</strong></span>
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-500"></span>Focus: <strong class="text-slate-900">When &amp; Where</strong></span>
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Difficulty: <strong class="text-slate-900">Progressive</strong></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CẢNH BÁO TRÌNH DUYỆT / AUDIO (ẨN MẶC ĐỊNH) -->
+    <div id="speech-warning-banner" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-amber-900 text-xs sm:text-sm flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <span id="speech-warning-text"></span>
+        </div>
+        <button type="button" onclick="document.getElementById('speech-warning-banner').classList.add('hidden')" class="text-amber-700 hover:text-amber-900 font-bold px-2">✕</button>
+    </div>
+
+    <!-- BANNER KHÔI PHỤC PHIÊN HỌC TRƯỚC -->
+    <div id="resume-banner" class="hidden bg-blue-50 border-b border-blue-200 px-4 lg:px-8 py-2.5 text-blue-950 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold">↺</span>
+            <span id="resume-banner-text">Bạn có một phiên luyện tập chưa hoàn thành.</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <button type="button" onclick="resumeSavedSession()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3.5 py-1.5 rounded-lg transition-colors">
+                Tiếp tục phiên trước
+            </button>
+            <button type="button" onclick="dismissResumeBanner()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors">
+                Bắt đầu mới
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. KHU VỰC NỘI DUNG CHIA ĐÔI (MÔ HÌNH SPLIT-PANEL CÓ THANH KÉO) -->
+    <main id="main-container" class="flex-1 flex flex-col lg:flex-row lg:overflow-hidden relative">
+
+        <!-- NỬA TRÁI: ĐIỀU HƯỚNG CÂU HỎI, CÀI ĐẶT AUDIO & HƯỚNG DẪN -->
+        <aside id="left-panel" class="w-full lg:w-[34%] lg:h-full lg:overflow-y-auto custom-scrollbar bg-white border-b lg:border-b-0 border-slate-200 shrink-0">
+            <!-- Rendered dynamically by JS -->
+        </aside>
+
+        <!-- THANH KÉO RESIZER (DESKTOP) -->
+        <div id="resizer" class="hidden lg:flex relative w-4 flex-shrink-0 cursor-col-resize flex-col items-center justify-center z-20 group hover:bg-slate-100 transition-colors" title="Kéo để thay đổi kích thước khung">
+            <div id="resizer-line" class="absolute inset-y-0 w-[1.5px] bg-slate-200 group-hover:bg-blue-500 transition-colors"></div>
+            <div id="resizer-handle" class="z-10 bg-white border border-slate-300 group-hover:border-blue-500 rounded-md h-11 w-4 flex items-center justify-center shadow-sm transition-colors">
+                <svg width="10" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="group-hover:stroke-blue-600">
+                    <path d="M9 18l-6-6 6-6"/>
+                    <path d="M15 18l6-6-6-6"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- NỬA PHẢI: KHU VỰC LUYỆN NGHE, CÂU HỎI, TRANSCRIPT, GIẢI THÍCH, DASHBOARD -->
+        <section id="right-panel" class="flex-1 lg:h-full lg:overflow-y-auto custom-scrollbar bg-slate-50/70 relative">
+            <!-- Rendered dynamically by JS -->
+        </section>
+
+    </main>
+
+    <!-- NÚT GỌI GHI CHÚ (NOTE) Ở RÌA PHẢI -->
+    <button type="button" onclick="openNotePanel()" class="fixed right-0 top-1/2 -translate-y-1/2 bg-navy-800 text-white py-3 px-1.5 rounded-l-lg shadow-lg hover:bg-blue-700 hover:pr-2.5 transition-all duration-200 z-40 flex flex-col items-center gap-1.5 opacity-85 hover:opacity-100" title="Mở sổ ghi chú cá nhân">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+        </svg>
+        <span class="font-bold text-[11px] tracking-widest uppercase" style="writing-mode: vertical-rl; transform: rotate(180deg);">Note</span>
+    </button>
+
+    <!-- OVERLAY & PANEL GHI CHÚ -->
+    <div id="note-overlay" onclick="closeNotePanel()" class="fixed inset-0 bg-slate-900/20 z-[45] hidden backdrop-blur-[1px] cursor-pointer"></div>
+    <div id="note-panel" class="fixed top-0 right-0 h-full w-[320px] sm:w-[360px] bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col border-l border-slate-200">
+        <div class="p-4 bg-navy-900 text-white flex justify-between items-center">
+            <h3 class="font-bold text-sm flex items-center gap-2 uppercase tracking-wide">
+                <svg class="w-4 h-4 text-blue-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                Ghi chú cá nhân
+            </h3>
+            <button type="button" onclick="closeNotePanel()" class="p-1.5 rounded-lg hover:bg-white/15 text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div class="p-4 flex-1 flex flex-col bg-slate-50">
+            <p class="text-xs text-slate-500 mb-2">Ghi lại từ vựng, bẫy thường gặp hoặc mẹo nghe Part 2. Tự động lưu vào trình duyệt.</p>
+            <textarea id="user-notes" class="flex-1 w-full bg-white border border-slate-200 rounded-xl p-3.5 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 resize-none text-sm text-slate-700 leading-relaxed" placeholder="Nhập ghi chú của bạn tại đây..."></textarea>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- MODAL: PHÍM TẮT -->
+    <div id="shortcuts-modal" class="fixed inset-0 bg-slate-900/50 z-[60] hidden items-center justify-center p-4 backdrop-blur-[2px]">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+            <div class="px-5 py-4 bg-navy-900 text-white flex items-center justify-between">
+                <h3 class="font-bold text-base">Phím tắt điều khiển</h3>
+                <button type="button" onclick="closeModal('shortcuts-modal')" class="text-blue-200 hover:text-white font-bold px-1">✕</button>
+            </div>
+            <div class="p-5 space-y-2.5 text-sm">
+                <div class="flex justify-between items-center py-1.5 border-b border-slate-100"><span class="text-slate-600">Play / Pause (Practice Mode)</span><kbd class="px-2.5 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-xs font-bold">Space</kbd></div>
+                <div class="flex justify-between items-center py-1.5 border-b border-slate-100"><span class="text-slate-600">Chọn đáp án A</span><kbd class="px-2.5 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-xs font-bold">A hoặc 1</kbd></div>
+                <div class="flex justify-between items-center py-1.5 border-b border-slate-100"><span class="text-slate-600">Chọn đáp án B</span><kbd class="px-2.5 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-xs font-bold">B hoặc 2</kbd></div>
+                <div class="flex justify-between items-center py-1.5 border-b border-slate-100"><span class="text-slate-600">Chọn đáp án C</span><kbd class="px-2.5 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-xs font-bold">C hoặc 3</kbd></div>
+                <div class="flex justify-between items-center py-1.5 border-b border-slate-100"><span class="text-slate-600">Nghe lại cả câu (Practice Mode)</span><kbd class="px-2.5 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-xs font-bold">R</kbd></div>
+                <div class="flex justify-between items-center py-1.5 border-b border-slate-100"><span class="text-slate-600">Câu tiếp theo (Practice Mode)</span><kbd class="px-2.5 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-xs font-bold">Enter / →</kbd></div>
+                <div class="flex justify-between items-center py-1.5"><span class="text-slate-600">Câu trước đó (Practice Mode)</span><kbd class="px-2.5 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-xs font-bold">←</kbd></div>
+                <p class="text-xs text-slate-500 pt-2">Trong <strong>Test Mode</strong>, các phím nghe lại, tạm dừng và chuyển câu thủ công sẽ tự động bị vô hiệu hóa để mô phỏng kỳ thi thật.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: XÁC NHẬN RESET PROGRESS -->
+    <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 z-[60] hidden items-center justify-center p-4 backdrop-blur-[2px]">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+            <div class="p-5">
+                <div class="w-11 h-11 rounded-full bg-red-100 text-red-600 flex items-center justify-center mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">Xác nhận đặt lại tiến độ?</h3>
+                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Hành động này sẽ xóa toàn bộ tiến độ làm bài hiện tại, danh sách câu sai, câu đã bookmark và lịch sử điểm số đã lưu trên trình duyệt. Bạn có chắc chắn muốn tiếp tục?</p>
+                <div class="flex items-center justify-end gap-2.5 mt-5">
+                    <button type="button" onclick="closeModal('reset-modal')" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Hủy</button>
+                    <button type="button" onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-sm">Xóa dữ liệu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CẢNH BÁO RỜI KHỎI TEST MODE ĐANG THI -->
+    <div id="leave-test-modal" class="fixed inset-0 bg-slate-900/50 z-[60] hidden items-center justify-center p-4 backdrop-blur-[2px]">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+            <div class="p-5">
+                <h3 class="font-bold text-lg text-slate-900">Đang trong phiên Test Mode</h3>
+                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Bài thi mô phỏng đang diễn ra. Nếu bạn rời khỏi bây giờ, audio sẽ dừng lại và bài thi sẽ kết thúc sớm. Bạn có muốn dừng bài thi không?</p>
+                <div class="flex items-center justify-end gap-2.5 mt-5">
+                    <button type="button" onclick="closeModal('leave-test-modal')" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Tiếp tục thi</button>
+                    <button type="button" onclick="confirmLeaveTest()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold">Dừng &amp; Chuyển trang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // =========================================================================
+    // 1. QUESTION BANK DATA (SEPARATED FOR EASY SCALABILITY TO TEST 02, 03...)
+    // =========================================================================
+    const PRACTICE_TESTS = {
+        test01: {
+            testId: "test01",
+            title: "Practice Test 01 | When & Where Questions",
+            subtitle: "PART 2 – QUESTION & RESPONSE",
+            focus: "When & Where",
+            difficulty: "Progressive",
+            directions: "You will hear a question or statement and three responses spoken in English. Select the best response to the question or statement.",
+            questions: [
+                {
+                    id: 7,
+                    questionType: "When",
+                    difficulty: "Easy",
+                    question: "When should we order the catering supplies?",
+                    options: {
+                        A: "Some extra serving trays.",
+                        B: "By Thursday afternoon.",
+                        C: "In the storage closet."
+                    },
+                    correctAnswer: "B",
+                    responseType: "Direct",
+                    translation: {
+                        question: "Khi nào chúng ta nên đặt mua vật dụng phục vụ ăn uống?",
+                        A: "Một vài khay phục vụ thêm.",
+                        B: "Trước chiều thứ Năm.",
+                        C: "Trong tủ chứa đồ."
+                    },
+                    explanation: "Câu hỏi When yêu cầu thông tin về thời gian. Phương án B đưa ra mốc thời hạn cụ thể (By Thursday afternoon – trước chiều thứ Năm), trả lời trực tiếp cho câu hỏi.",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Topic/Association Trap",
+                            trapLabel: "Bẫy cùng trường nghĩa",
+                            trapWords: ["serving trays"],
+                            detail: "Serving trays (khay phục vụ) liên quan đến chủ đề catering supplies nhưng trả lời cho câu hỏi What thay vì When."
+                        },
+                        C: {
+                            trapType: "Wrong Wh-match",
+                            trapLabel: "Bẫy sai từ để hỏi",
+                            trapWords: ["In the storage closet"],
+                            detail: "In the storage closet cung cấp thông tin về địa điểm (phù hợp với câu hỏi Where), không trả lời cho câu hỏi When."
+                        }
+                    },
+                    keywords: ["When", "order", "catering supplies"],
+                    vocabulary: [
+                        { word: "catering", pos: "n", ipa: "/ˈkeɪ.tər.ɪŋ/", meaning: "dịch vụ cung cấp đồ ăn, tiệc" },
+                        { word: "supplies", pos: "n", ipa: "/səˈplaɪz/", meaning: "vật dụng, đồ dùng cần thiết" },
+                        { word: "serving tray", pos: "n", ipa: "/ˈsɜːr.vɪŋ treɪ/", meaning: "khay phục vụ đồ ăn" },
+                        { word: "storage closet", pos: "n", ipa: "/ˈstɔːr.ɪdʒ ˌklɑː.zɪt/", meaning: "tủ/phòng chứa đồ" }
+                    ]
+                },
+                {
+                    id: 8,
+                    questionType: "Where",
+                    difficulty: "Easy",
+                    question: "Where do we keep the extra copy paper?",
+                    options: {
+                        A: "On the shelf by the printer.",
+                        B: "Two boxes should be enough.",
+                        C: "I like my coffee black."
+                    },
+                    correctAnswer: "A",
+                    responseType: "Direct",
+                    translation: {
+                        question: "Chúng ta để giấy photo dự phòng ở đâu vậy?",
+                        A: "Trên kệ cạnh máy in.",
+                        B: "Hai thùng chắc là đủ rồi.",
+                        C: "Tôi thích uống cà phê đen."
+                    },
+                    explanation: "Câu hỏi Where hỏi về vị trí cất giữ giấy photo. Phương án A chỉ rõ vị trí cụ thể là trên kệ cạnh máy in (On the shelf by the printer).",
+                    distractorAnalysis: {
+                        B: {
+                            trapType: "Wrong Wh-match",
+                            trapLabel: "Bẫy sai từ để hỏi",
+                            trapWords: ["Two boxes"],
+                            detail: "Two boxes trả lời về số lượng (How much/How many), không phải vị trí (Where)."
+                        },
+                        C: {
+                            trapType: "Similar-sounding Words",
+                            trapLabel: "Bẫy gần âm",
+                            trapWords: ["coffee"],
+                            detail: "Từ coffee (/ˈkɔː.fi/) phát âm gần giống với copy (/ˈkɑː.pi/) trong câu hỏi nhưng nội dung hoàn toàn lạc đề."
+                        }
+                    },
+                    keywords: ["Where", "keep", "copy paper"],
+                    vocabulary: [
+                        { word: "copy paper", pos: "n", ipa: "/ˈkɑː.pi ˌpeɪ.pər/", meaning: "giấy in, giấy photo" },
+                        { word: "shelf", pos: "n", ipa: "/ʃelf/", meaning: "kệ, giá đỡ" },
+                        { word: "extra", pos: "adj", ipa: "/ˈek.strə/", meaning: "thêm, dự phòng" }
+                    ]
+                },
+                {
+                    id: 9,
+                    questionType: "When",
+                    difficulty: "Easy",
+                    question: "When is the technician coming to inspect the refrigerator?",
+                    options: {
+                        A: "It's a new model.",
+                        B: "Just before lunch.",
+                        C: "At the repair shop."
+                    },
+                    correctAnswer: "B",
+                    responseType: "Direct",
+                    translation: {
+                        question: "Khi nào kỹ thuật viên sẽ đến kiểm tra tủ lạnh?",
+                        A: "Đó là mẫu mới.",
+                        B: "Ngay trước giờ ăn trưa.",
+                        C: "Ở tiệm sửa chữa."
+                    },
+                    explanation: "Câu hỏi When hỏi thời điểm kỹ thuật viên đến. Phương án B cung cấp mốc thời gian trực tiếp (Just before lunch – ngay trước bữa trưa).",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Topic/Association Trap",
+                            trapLabel: "Bẫy cùng trường nghĩa",
+                            trapWords: ["new model"],
+                            detail: "New model liên quan đến thiết bị (refrigerator) nhưng mô tả đặc điểm sản phẩm, không trả lời về thời gian."
+                        },
+                        C: {
+                            trapType: "Wrong Wh-match",
+                            trapLabel: "Bẫy sai từ để hỏi",
+                            trapWords: ["At the repair shop"],
+                            detail: "At the repair shop là cụm từ chỉ nơi chốn (Where), không phù hợp với câu hỏi When."
+                        }
+                    },
+                    keywords: ["When", "technician", "inspect", "refrigerator"],
+                    vocabulary: [
+                        { word: "technician", pos: "n", ipa: "/tekˈnɪʃ.ən/", meaning: "kỹ thuật viên" },
+                        { word: "inspect", pos: "v", ipa: "/ɪnˈspekt/", meaning: "kiểm tra, thanh tra" },
+                        { word: "refrigerator", pos: "n", ipa: "/rɪˈfrɪdʒ.ə.reɪ.tər/", meaning: "tủ lạnh" }
+                    ]
+                },
+                {
+                    id: 10,
+                    questionType: "Where",
+                    difficulty: "Easy",
+                    question: "Where's the real estate agent's office?",
+                    options: {
+                        A: "She has ten years of experience.",
+                        B: "No, I don't own it.",
+                        C: "Across from the post office."
+                    },
+                    correctAnswer: "C",
+                    responseType: "Direct",
+                    translation: {
+                        question: "Văn phòng của nhân viên môi giới bất động sản ở đâu?",
+                        A: "Cô ấy có mười năm kinh nghiệm.",
+                        B: "Không, tôi không sở hữu nó.",
+                        C: "Đối diện bưu điện."
+                    },
+                    explanation: "Câu hỏi Where yêu cầu địa điểm của văn phòng môi giới. Phương án C trả lời trực tiếp vị trí (Across from the post office – đối diện bưu điện).",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Topic/Association Trap",
+                            trapLabel: "Bẫy cùng trường nghĩa",
+                            trapWords: ["experience"],
+                            detail: "Nói về kinh nghiệm của nhân viên môi giới (agent) nhưng không cho biết địa chỉ văn phòng."
+                        },
+                        B: {
+                            trapType: "Wrong Wh-match",
+                            trapLabel: "Bẫy sai từ để hỏi",
+                            trapWords: ["No"],
+                            detail: "Câu hỏi có từ để hỏi Wh- (Where) không bao giờ bắt đầu bằng câu trả lời Yes/No."
+                        }
+                    },
+                    keywords: ["Where's", "real estate agent's", "office"],
+                    vocabulary: [
+                        { word: "real estate agent", pos: "n", ipa: "/ˈriː.əl ɪˌsteɪt ˈeɪ.dʒənt/", meaning: "nhân viên môi giới bất động sản" },
+                        { word: "across from", pos: "prep", ipa: "/əˈkrɒs frəm/", meaning: "đối diện với" },
+                        { word: "post office", pos: "n", ipa: "/ˈpoʊst ˌɑː.fɪs/", meaning: "bưu điện" }
+                    ]
+                },
+                {
+                    id: 11,
+                    questionType: "When",
+                    difficulty: "Easy",
+                    question: "When do we pay the monthly fee?",
+                    options: {
+                        A: "There's no fee for parking.",
+                        B: "On the first of each month.",
+                        C: "At the front desk."
+                    },
+                    correctAnswer: "B",
+                    responseType: "Direct",
+                    translation: {
+                        question: "Khi nào chúng ta đóng khoản phí hàng tháng?",
+                        A: "Không mất phí đỗ xe đâu.",
+                        B: "Vào ngày mùng một mỗi tháng.",
+                        C: "Tại quầy lễ tân."
+                    },
+                    explanation: "Câu hỏi When hỏi về lịch thanh toán phí hàng tháng. Phương án B cung cấp thời điểm định kỳ chính xác (On the first of each month).",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["fee"],
+                            detail: "Lặp lại từ fee trong câu hỏi nhưng lại chuyển sang nói về phí đỗ xe, không trả lời thời gian đóng phí."
+                        },
+                        C: {
+                            trapType: "Wrong Wh-match",
+                            trapLabel: "Bẫy sai từ để hỏi",
+                            trapWords: ["At the front desk"],
+                            detail: "At the front desk chỉ địa điểm thanh toán (Where), không trả lời thời gian (When)."
+                        }
+                    },
+                    keywords: ["When", "pay", "monthly fee"],
+                    vocabulary: [
+                        { word: "monthly fee", pos: "n", ipa: "/ˈmʌnθ.li fiː/", meaning: "phí hàng tháng" },
+                        { word: "front desk", pos: "n", ipa: "/ˌfrʌnt ˈdesk/", meaning: "quầy lễ tân" }
+                    ]
+                },
+                {
+                    id: 12,
+                    questionType: "Where",
+                    difficulty: "Easy",
+                    question: "Where did you find the mistake in the report?",
+                    options: {
+                        A: "I have to report at eight.",
+                        B: "About five minutes ago.",
+                        C: "In the second paragraph."
+                    },
+                    correctAnswer: "C",
+                    responseType: "Direct",
+                    translation: {
+                        question: "Bạn tìm thấy lỗi sai trong bản báo cáo ở chỗ nào vậy?",
+                        A: "Tôi phải có mặt báo cáo lúc tám giờ.",
+                        B: "Khoảng năm phút trước.",
+                        C: "Ở đoạn văn thứ hai."
+                    },
+                    explanation: "Câu hỏi Where hỏi vị trí của lỗi sai trong bản báo cáo. Phương án C chỉ rõ vị trí trong tài liệu (In the second paragraph – ở đoạn thứ hai).",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["report"],
+                            detail: "Lặp lại từ report nhưng đổi nghĩa từ danh từ 'báo cáo' sang động từ 'trình diện/báo cáo' và nhắc đến giờ giấc."
+                        },
+                        B: {
+                            trapType: "Wrong Wh-match",
+                            trapLabel: "Bẫy sai từ để hỏi",
+                            trapWords: ["five minutes ago"],
+                            detail: "About five minutes ago trả lời về thời điểm (When), không phải vị trí (Where)."
+                        }
+                    },
+                    keywords: ["Where", "find", "mistake", "report"],
+                    vocabulary: [
+                        { word: "mistake", pos: "n", ipa: "/mɪˈsteɪk/", meaning: "lỗi sai, nhầm lẫn" },
+                        { word: "paragraph", pos: "n", ipa: "/ˈpær.ə.ɡræf/", meaning: "đoạn văn" }
+                    ]
+                },
+                {
+                    id: 13,
+                    questionType: "When",
+                    difficulty: "Medium",
+                    question: "When can I collect my package?",
+                    options: {
+                        A: "It was a small package.",
+                        B: "The front desk closes at six.",
+                        C: "Two dollars for shipping."
+                    },
+                    correctAnswer: "B",
+                    responseType: "Indirect",
+                    translation: {
+                        question: "Khi nào tôi có thể lấy bưu kiện của mình?",
+                        A: "Đó là một bưu kiện nhỏ.",
+                        B: "Quầy lễ tân đóng cửa lúc sáu giờ.",
+                        C: "Hai đô la tiền vận chuyển."
+                    },
+                    explanation: "Đáp án gián tiếp: Người trả lời không nêu giờ nhận cụ thể mà cung cấp giờ đóng cửa của quầy lễ tân (6 giờ). Từ đó người hỏi tự suy luận rằng cần đến lấy bưu kiện trước 6 giờ.",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["package"],
+                            detail: "Lặp lại từ package và chỉ mô tả kích thước kiện hàng, không cung cấp thông tin thời gian."
+                        },
+                        C: {
+                            trapType: "Topic/Association Trap",
+                            trapLabel: "Bẫy cùng trường nghĩa",
+                            trapWords: ["shipping"],
+                            detail: "Shipping (vận chuyển) liên quan đến bưu kiện nhưng trả lời về chi phí (How much), không phải thời gian."
+                        }
+                    },
+                    keywords: ["When", "collect", "package"],
+                    vocabulary: [
+                        { word: "collect", pos: "v", ipa: "/kəˈlekt/", meaning: "nhận, đến lấy" },
+                        { word: "package", pos: "n", ipa: "/ˈpæk.ɪdʒ/", meaning: "bưu kiện, gói hàng" },
+                        { word: "shipping", pos: "n", ipa: "/ˈʃɪp.ɪŋ/", meaning: "việc vận chuyển hàng" }
+                    ]
+                },
+                {
+                    id: 14,
+                    questionType: "Where",
+                    difficulty: "Easy",
+                    question: "Where is the safety seminar being held?",
+                    options: {
+                        A: "Yes, it's quite safe.",
+                        B: "About an hour.",
+                        C: "Upstairs, in the large meeting room."
+                    },
+                    correctAnswer: "C",
+                    responseType: "Direct",
+                    translation: {
+                        question: "Hội thảo về an toàn được tổ chức ở đâu?",
+                        A: "Vâng, nó khá an toàn.",
+                        B: "Khoảng một tiếng đồng hồ.",
+                        C: "Trên lầu, trong phòng họp lớn."
+                    },
+                    explanation: "Câu hỏi Where yêu cầu địa điểm tổ chức hội thảo. Phương án C nêu rõ vị trí (Upstairs, in the large meeting room – trên lầu, trong phòng họp lớn).",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["Yes", "safe"],
+                            detail: "Dùng từ cùng gốc safe/safety và trả lời bằng Yes, không phù hợp với câu hỏi Where."
+                        },
+                        B: {
+                            trapType: "Wrong Wh-match",
+                            trapLabel: "Bẫy sai từ để hỏi",
+                            trapWords: ["About an hour"],
+                            detail: "About an hour chỉ thời lượng (How long), không chỉ địa điểm (Where)."
+                        }
+                    },
+                    keywords: ["Where", "safety seminar", "held"],
+                    vocabulary: [
+                        { word: "seminar", pos: "n", ipa: "/ˈsem.ɪ.nɑːr/", meaning: "hội thảo chuyên đề" },
+                        { word: "be held", pos: "v", ipa: "/biː held/", meaning: "được tổ chức" },
+                        { word: "upstairs", pos: "adv", ipa: "/ˌʌpˈsterz/", meaning: "ở tầng trên, trên lầu" }
+                    ]
+                },
+                {
+                    id: 15,
+                    questionType: "When",
+                    difficulty: "Medium",
+                    question: "When will you post the new dress code policy?",
+                    options: {
+                        A: "Formal clothing, please.",
+                        B: "Near the post office.",
+                        C: "As soon as management approves it."
+                    },
+                    correctAnswer: "C",
+                    responseType: "Direct",
+                    translation: {
+                        question: "Khi nào bạn sẽ đăng thông báo về quy định trang phục mới?",
+                        A: "Vui lòng mặc trang phục trang trọng.",
+                        B: "Gần bưu điện.",
+                        C: "Ngay khi ban quản lý phê duyệt nó."
+                    },
+                    explanation: "Câu hỏi When hỏi thời điểm đăng quy định mới. Phương án C dùng mệnh đề chỉ thời gian (As soon as management approves it – ngay khi ban quản lý duyệt) để trả lời chính xác.",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Topic/Association Trap",
+                            trapLabel: "Bẫy cùng trường nghĩa",
+                            trapWords: ["Formal clothing"],
+                            detail: "Formal clothing liên quan đến dress code (quy định trang phục) nhưng không cho biết thời gian đăng tải."
+                        },
+                        B: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["post"],
+                            detail: "Lặp từ post (trong câu hỏi là động từ 'đăng tải', trong đáp án B là 'post office' – bưu điện) và trả lời sai sang địa điểm."
+                        }
+                    },
+                    keywords: ["When", "post", "dress code policy"],
+                    vocabulary: [
+                        { word: "dress code", pos: "n", ipa: "/ˈdres ˌkoʊd/", meaning: "quy định về trang phục" },
+                        { word: "policy", pos: "n", ipa: "/ˈpɑː.lə.si/", meaning: "chính sách, quy định" },
+                        { word: "approve", pos: "v", ipa: "/əˈpruːv/", meaning: "phê duyệt, chấp thuận" }
+                    ]
+                },
+                {
+                    id: 16,
+                    questionType: "Where",
+                    difficulty: "Easy",
+                    question: "Where did you take the company car?",
+                    options: {
+                        A: "To the auto repair shop on King Street.",
+                        B: "No, I took the train.",
+                        C: "It needs an oil change."
+                    },
+                    correctAnswer: "A",
+                    responseType: "Direct",
+                    translation: {
+                        question: "Bạn đã mang chiếc xe của công ty đi đâu vậy?",
+                        A: "Đến xưởng sửa chữa ô tô trên đường King.",
+                        B: "Không, tôi đi tàu hỏa.",
+                        C: "Nó cần được thay dầu."
+                    },
+                    explanation: "Câu hỏi Where hỏi địa điểm chiếc xe công ty được đưa đến. Phương án A cung cấp nơi đến cụ thể (To the auto repair shop on King Street).",
+                    distractorAnalysis: {
+                        B: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["No", "took"],
+                            detail: "Lặp động từ take/took nhưng đổi nghĩa sang 'đi phương tiện' và bắt đầu bằng No (sai cấu trúc câu hỏi Where)."
+                        },
+                        C: {
+                            trapType: "Topic/Association Trap",
+                            trapLabel: "Bẫy cùng trường nghĩa",
+                            trapWords: ["oil change"],
+                            detail: "Oil change (thay dầu) liên quan đến chủ đề xe cộ và giải thích lý do (Why), không chỉ địa điểm (Where)."
+                        }
+                    },
+                    keywords: ["Where", "take", "company car"],
+                    vocabulary: [
+                        { word: "auto repair shop", pos: "n", ipa: "/ˈɔː.toʊ rɪˈper ʃɑːp/", meaning: "xưởng sửa chữa ô tô" },
+                        { word: "oil change", pos: "n", ipa: "/ˈɔɪl ˌtʃeɪndʒ/", meaning: "việc thay dầu nhớt" }
+                    ]
+                },
+                {
+                    id: 17,
+                    questionType: "When",
+                    difficulty: "Medium",
+                    question: "When will you finalize the financial report?",
+                    options: {
+                        A: "The sales figures look promising.",
+                        B: "Not until the end of this week.",
+                        C: "On the final page."
+                    },
+                    correctAnswer: "B",
+                    responseType: "Direct",
+                    translation: {
+                        question: "Khi nào bạn sẽ hoàn thiện bản báo cáo tài chính?",
+                        A: "Các số liệu doanh thu trông rất khả quan.",
+                        B: "Phải đến cuối tuần này mới xong.",
+                        C: "Ở trang cuối cùng."
+                    },
+                    explanation: "Câu hỏi When hỏi thời điểm hoàn tất báo cáo tài chính. Phương án B sử dụng cấu trúc thời gian phổ biến trong TOEIC: Not until + mốc thời gian (Not until the end of this week).",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Topic/Association Trap",
+                            trapLabel: "Bẫy cùng trường nghĩa",
+                            trapWords: ["sales figures"],
+                            detail: "Sales figures (số liệu doanh thu) liên quan đến financial report nhưng không trả lời về thời gian."
+                        },
+                        C: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["final"],
+                            detail: "Dùng từ cùng gốc final/finalize để gây nhiễu và chỉ vị trí (Where) thay vì thời gian (When)."
+                        }
+                    },
+                    keywords: ["When", "finalize", "financial report"],
+                    vocabulary: [
+                        { word: "finalize", pos: "v", ipa: "/ˈfaɪ.nəl.aɪz/", meaning: "hoàn tất, hoàn thiện bản cuối" },
+                        { word: "financial report", pos: "n", ipa: "/faɪˈnæn.ʃəl rɪˈpɔːrt/", meaning: "báo cáo tài chính" },
+                        { word: "promising", pos: "adj", ipa: "/ˈprɑː.mɪ.sɪŋ/", meaning: "đầy hứa hẹn, khả quan" }
+                    ]
+                },
+                {
+                    id: 18,
+                    questionType: "Where",
+                    difficulty: "Easy",
+                    question: "Where does our new secretary work?",
+                    options: {
+                        A: "In the accounting department.",
+                        B: "I used to work late.",
+                        C: "She typed the memo."
+                    },
+                    correctAnswer: "A",
+                    responseType: "Direct",
+                    translation: {
+                        question: "Thư ký mới của chúng ta làm việc ở bộ phận nào?",
+                        A: "Ở phòng kế toán.",
+                        B: "Tôi từng làm việc muộn.",
+                        C: "Cô ấy đã đánh máy bản ghi nhớ."
+                    },
+                    explanation: "Câu hỏi Where hỏi nơi làm việc/phòng ban của thư ký mới. Phương án A trả lời trực tiếp bằng tên phòng ban (In the accounting department).",
+                    distractorAnalysis: {
+                        B: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["work"],
+                            detail: "Lặp từ work và sai chủ ngữ (I thay vì our new secretary), đồng thời nói về thói quen quá khứ thay vì địa điểm."
+                        },
+                        C: {
+                            trapType: "Topic/Association Trap",
+                            trapLabel: "Bẫy cùng trường nghĩa",
+                            trapWords: ["typed the memo"],
+                            detail: "Đánh máy bản ghi nhớ là công việc thường ngày của thư ký nhưng không cho biết cô ấy làm ở đâu."
+                        }
+                    },
+                    keywords: ["Where", "new secretary", "work"],
+                    vocabulary: [
+                        { word: "secretary", pos: "n", ipa: "/ˈsek.rə.ter.i/", meaning: "thư ký" },
+                        { word: "accounting department", pos: "n", ipa: "/əˈkaʊn.tɪŋ dɪˈpɑːrt.mənt/", meaning: "phòng kế toán" },
+                        { word: "memo", pos: "n", ipa: "/ˈmem.oʊ/", meaning: "thông báo nội bộ, bản ghi nhớ" }
+                    ]
+                },
+                {
+                    id: 19,
+                    questionType: "When",
+                    difficulty: "Medium",
+                    question: "When are the new computers being delivered?",
+                    options: {
+                        A: "The delivery entrance is around back.",
+                        B: "They're quite expensive.",
+                        C: "I'll check with the supplier."
+                    },
+                    correctAnswer: "C",
+                    responseType: "Deflection",
+                    translation: {
+                        question: "Khi nào máy tính mới sẽ được giao đến?",
+                        A: "Cổng giao hàng ở phía sau.",
+                        B: "Chúng khá đắt tiền.",
+                        C: "Tôi sẽ kiểm tra lại với nhà cung cấp."
+                    },
+                    explanation: "Đáp án chuyển hướng (Deflection): Người trả lời không biết chắc lịch giao hàng nên đề xuất sẽ hỏi lại nhà cung cấp (I'll check with the supplier). Đây là mẫu đáp án rất phổ biến ở TOEIC Part 2.",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["delivery"],
+                            detail: "Dùng từ cùng gốc delivery/delivered nhưng lại nói về vị trí cổng giao hàng (Where) thay vì thời gian."
+                        },
+                        B: {
+                            trapType: "Unrelated Response",
+                            trapLabel: "Phản hồi không phù hợp ngữ cảnh",
+                            trapWords: ["expensive"],
+                            detail: "Nhận xét về giá cả của máy tính, hoàn toàn không giải quyết câu hỏi về thời điểm giao hàng."
+                        }
+                    },
+                    keywords: ["When", "new computers", "delivered"],
+                    vocabulary: [
+                        { word: "deliver", pos: "v", ipa: "/dɪˈlɪv.ər/", meaning: "giao hàng" },
+                        { word: "supplier", pos: "n", ipa: "/səˈplaɪ.ər/", meaning: "nhà cung cấp" },
+                        { word: "delivery entrance", pos: "n", ipa: "/dɪˈlɪv.ər.i ˈen.trəns/", meaning: "lối vào dành cho giao hàng" }
+                    ]
+                },
+                {
+                    id: 20,
+                    questionType: "Where",
+                    difficulty: "Medium",
+                    question: "Where should attendees enter their contact information?",
+                    options: {
+                        A: "On the registration page.",
+                        B: "A ten-dollar registration fee.",
+                        C: "At ten tomorrow morning."
+                    },
+                    correctAnswer: "A",
+                    responseType: "Direct",
+                    translation: {
+                        question: "Người tham dự nên nhập thông tin liên lạc của họ ở đâu?",
+                        A: "Trên trang đăng ký.",
+                        B: "Phí đăng ký mười đô la.",
+                        C: "Lúc mười giờ sáng mai."
+                    },
+                    explanation: "Câu hỏi Where hỏi vị trí nhập thông tin liên lạc (có thể là địa điểm vật lý hoặc vị trí trên website/biểu mẫu). Phương án A trả lời chính xác: On the registration page (trên trang đăng ký).",
+                    distractorAnalysis: {
+                        B: {
+                            trapType: "Topic/Association Trap",
+                            trapLabel: "Bẫy cùng trường nghĩa",
+                            trapWords: ["registration fee"],
+                            detail: "Liên quan đến việc đăng ký tham dự sự kiện nhưng cung cấp thông tin về chi phí thay vì vị trí nhập thông tin."
+                        },
+                        C: {
+                            trapType: "Wrong Wh-match",
+                            trapLabel: "Bẫy sai từ để hỏi",
+                            trapWords: ["At ten tomorrow morning"],
+                            detail: "Cung cấp mốc thời gian (When) thay vì địa điểm/vị trí (Where)."
+                        }
+                    },
+                    keywords: ["Where", "attendees", "enter", "contact information"],
+                    vocabulary: [
+                        { word: "attendee", pos: "n", ipa: "/ə.tenˈdiː/", meaning: "người tham dự" },
+                        { word: "contact information", pos: "n", ipa: "/ˈkɑːn.tækt ˌɪn.fərˈmeɪ.ʃən/", meaning: "thông tin liên hệ" },
+                        { word: "registration page", pos: "n", ipa: "/ˌredʒ.əˈstreɪ.ʃən peɪdʒ/", meaning: "trang đăng ký" }
+                    ]
+                },
+                {
+                    id: 21,
+                    questionType: "When",
+                    difficulty: "Medium",
+                    question: "When can I switch to the morning shift?",
+                    options: {
+                        A: "Near the light switch.",
+                        B: "Once the training program ends.",
+                        C: "Yes, I can cover your shift."
+                    },
+                    correctAnswer: "B",
+                    responseType: "Direct",
+                    translation: {
+                        question: "Khi nào tôi có thể chuyển sang làm ca sáng?",
+                        A: "Gần công tắc đèn.",
+                        B: "Ngay khi chương trình đào tạo kết thúc.",
+                        C: "Vâng, tôi có thể làm thay ca của bạn."
+                    },
+                    explanation: "Câu hỏi When hỏi thời điểm có thể đổi ca. Phương án B dùng liên từ thời gian Once (= as soon as) để chỉ rõ mốc thời gian: ngay sau khi chương trình đào tạo kết thúc.",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["switch"],
+                            detail: "Lặp từ switch nhưng đổi từ động từ 'chuyển đổi' sang danh từ 'công tắc đèn' và trả lời vị trí (Where)."
+                        },
+                        C: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["Yes", "shift"],
+                            detail: "Lặp lại từ shift và mở đầu bằng Yes, không phù hợp với câu hỏi Wh- (When)."
+                        }
+                    },
+                    keywords: ["When", "switch", "morning shift"],
+                    vocabulary: [
+                        { word: "switch", pos: "v", ipa: "/swɪtʃ/", meaning: "chuyển đổi, thay đổi" },
+                        { word: "morning shift", pos: "n", ipa: "/ˈmɔːr.nɪŋ ʃɪft/", meaning: "ca làm việc buổi sáng" },
+                        { word: "cover a shift", pos: "v", ipa: "/ˈkʌv.ər ə ʃɪft/", meaning: "làm thay ca cho ai đó" }
+                    ]
+                },
+                {
+                    id: 22,
+                    questionType: "Where",
+                    difficulty: "Medium",
+                    question: "Where can I find the maintenance records for this equipment?",
+                    options: {
+                        A: "I recorded the entire seminar.",
+                        B: "Every three months.",
+                        C: "Our technician keeps those."
+                    },
+                    correctAnswer: "C",
+                    responseType: "Indirect",
+                    translation: {
+                        question: "Tôi có thể tìm hồ sơ bảo trì cho thiết bị này ở đâu?",
+                        A: "Tôi đã ghi âm lại toàn bộ buổi hội thảo.",
+                        B: "Mỗi ba tháng một lần.",
+                        C: "Kỹ thuật viên của chúng ta giữ những hồ sơ đó."
+                    },
+                    explanation: "Đáp án gián tiếp: Thay vì nêu tên phòng hay tủ hồ sơ, người trả lời chỉ ra người đang giữ hồ sơ (Our technician keeps those). Người hỏi suy ra cần đến gặp kỹ thuật viên để lấy hồ sơ.",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["recorded"],
+                            detail: "Dùng từ cùng gốc record/recorded nhưng đổi nghĩa từ danh từ 'hồ sơ' sang động từ 'ghi âm/ghi hình'."
+                        },
+                        B: {
+                            trapType: "Wrong Wh-match",
+                            trapLabel: "Bẫy sai từ để hỏi",
+                            trapWords: ["Every three months"],
+                            detail: "Every three months trả lời về tần suất (How often), không phải vị trí (Where)."
+                        }
+                    },
+                    keywords: ["Where", "find", "maintenance records", "equipment"],
+                    vocabulary: [
+                        { word: "maintenance record", pos: "n", ipa: "/ˈmeɪn.tən.əns ˈrek.ərd/", meaning: "hồ sơ/sổ theo dõi bảo trì" },
+                        { word: "equipment", pos: "n", ipa: "/ɪˈkwɪp.mənt/", meaning: "thiết bị, trang thiết bị" }
+                    ]
+                },
+                {
+                    id: 23,
+                    questionType: "When",
+                    difficulty: "Medium",
+                    question: "When will the successful candidates be announced?",
+                    options: {
+                        A: "On the announcement board.",
+                        B: "She has a degree in accounting.",
+                        C: "We're still reviewing the applications."
+                    },
+                    correctAnswer: "C",
+                    responseType: "Indirect",
+                    translation: {
+                        question: "Khi nào các ứng viên trúng tuyển sẽ được công bố?",
+                        A: "Trên bảng thông báo.",
+                        B: "Cô ấy có bằng kế toán.",
+                        C: "Chúng tôi vẫn đang xem xét các hồ sơ ứng tuyển."
+                    },
+                    explanation: "Đáp án gián tiếp: Việc 'vẫn đang xem xét hồ sơ' (We're still reviewing the applications) ngụ ý rằng chưa thể công bố kết quả ngay lúc này và thời điểm cụ thể vẫn chưa được ấn định.",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["announcement"],
+                            detail: "Dùng từ cùng gốc announcement/announced nhưng trả lời về địa điểm (Where) thay vì thời gian (When)."
+                        },
+                        B: {
+                            trapType: "Topic/Association Trap",
+                            trapLabel: "Bẫy cùng trường nghĩa",
+                            trapWords: ["degree"],
+                            detail: "Nhắc đến bằng cấp (liên quan đến ứng viên/tuyển dụng) nhưng không trả lời thời gian công bố."
+                        }
+                    },
+                    keywords: ["When", "successful candidates", "announced"],
+                    vocabulary: [
+                        { word: "candidate", pos: "n", ipa: "/ˈkæn.dɪ.deɪt/", meaning: "ứng viên" },
+                        { word: "announce", pos: "v", ipa: "/əˈnaʊns/", meaning: "thông báo, công bố" },
+                        { word: "application", pos: "n", ipa: "/ˌæp.ləˈkeɪ.ʃən/", meaning: "hồ sơ/đơn ứng tuyển" }
+                    ]
+                },
+                {
+                    id: 24,
+                    questionType: "Where",
+                    difficulty: "Medium",
+                    question: "Where will we hold the annual convention?",
+                    options: {
+                        A: "About two hundred attendees.",
+                        B: "We haven't booked a venue yet.",
+                        C: "A very convenient time."
+                    },
+                    correctAnswer: "B",
+                    responseType: "Indirect",
+                    translation: {
+                        question: "Chúng ta sẽ tổ chức hội nghị thường niên ở đâu?",
+                        A: "Khoảng hai trăm người tham dự.",
+                        B: "Chúng ta vẫn chưa đặt địa điểm tổ chức.",
+                        C: "Một khung giờ rất thuận tiện."
+                    },
+                    explanation: "Đáp án gián tiếp: Người trả lời cho biết vẫn chưa đặt được địa điểm (We haven't booked a venue yet), giải thích rõ lý do vì sao chưa có câu trả lời cụ thể cho câu hỏi Where.",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Wrong Wh-match",
+                            trapLabel: "Bẫy sai từ để hỏi",
+                            trapWords: ["two hundred attendees"],
+                            detail: "Trả lời về số lượng người tham dự (How many) thay vì địa điểm tổ chức (Where)."
+                        },
+                        C: {
+                            trapType: "Similar-sounding Words",
+                            trapLabel: "Bẫy gần âm",
+                            trapWords: ["convenient"],
+                            detail: "Từ convenient (/kənˈviː.ni.ənt/) nghe gần giống convention (/kənˈven.ʃən/), đồng thời nói về thời gian thay vì địa điểm."
+                        }
+                    },
+                    keywords: ["Where", "hold", "annual convention"],
+                    vocabulary: [
+                        { word: "annual convention", pos: "n", ipa: "/ˈæn.ju.əl kənˈven.ʃən/", meaning: "hội nghị thường niên" },
+                        { word: "venue", pos: "n", ipa: "/ˈven.juː/", meaning: "địa điểm tổ chức sự kiện" }
+                    ]
+                },
+                {
+                    id: 25,
+                    questionType: "When",
+                    difficulty: "Hard",
+                    question: "When can we move back into our renovated office?",
+                    options: {
+                        A: "On the ground floor.",
+                        B: "I'll help you move the desk.",
+                        C: "The contractor needs another week."
+                    },
+                    correctAnswer: "C",
+                    responseType: "Indirect",
+                    translation: {
+                        question: "Khi nào chúng ta có thể chuyển về lại văn phòng đã cải tạo?",
+                        A: "Ở tầng trệt.",
+                        B: "Tôi sẽ giúp bạn di chuyển cái bàn.",
+                        C: "Nhà thầu cần thêm một tuần nữa."
+                    },
+                    explanation: "Đáp án gián tiếp: Việc nhà thầu cần thêm một tuần nữa để hoàn thiện (The contractor needs another week) giúp người hỏi suy ra rằng sớm nhất là sau một tuần nữa mới có thể dọn về văn phòng.",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Wrong Wh-match",
+                            trapLabel: "Bẫy sai từ để hỏi",
+                            trapWords: ["On the ground floor"],
+                            detail: "Cung cấp vị trí tầng trệt (Where) thay vì thời điểm chuyển về (When)."
+                        },
+                        B: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["move"],
+                            detail: "Lặp lại động từ move nhưng nói về việc khiêng bàn, không trả lời về thời gian."
+                        }
+                    },
+                    keywords: ["When", "move back", "renovated office"],
+                    vocabulary: [
+                        { word: "renovated", pos: "adj", ipa: "/ˈren.ə.veɪ.tɪd/", meaning: "đã được cải tạo, tân trang" },
+                        { word: "contractor", pos: "n", ipa: "/ˈkɑːn.træk.tər/", meaning: "nhà thầu thi công" },
+                        { word: "ground floor", pos: "n", ipa: "/ˌɡraʊnd ˈflɔːr/", meaning: "tầng trệt" }
+                    ]
+                },
+                {
+                    id: 26,
+                    questionType: "Where",
+                    difficulty: "Hard",
+                    question: "Where should I go to submit my travel expense request?",
+                    options: {
+                        A: "All requests are handled electronically now.",
+                        B: "I requested a separate receipt.",
+                        C: "Before the end of the month."
+                    },
+                    correctAnswer: "A",
+                    responseType: "Alternative",
+                    translation: {
+                        question: "Tôi nên đi đâu để nộp đơn yêu cầu thanh toán công tác phí?",
+                        A: "Tất cả các yêu cầu hiện nay đều được xử lý trực tuyến.",
+                        B: "Tôi đã yêu cầu một hóa đơn riêng.",
+                        C: "Trước cuối tháng."
+                    },
+                    explanation: "Đáp án thay thế/điều chỉnh giả định (Alternative): Người hỏi tưởng cần đi đến một phòng ban nào đó, nhưng người trả lời giải thích rằng mọi yêu cầu giờ đều nộp điện tử/trực tuyến (handled electronically) nên không cần đi đâu cả.",
+                    distractorAnalysis: {
+                        B: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["requested"],
+                            detail: "Lặp từ request/requested và sai đối tượng/ngữ cảnh (nói về hóa đơn riêng của người nói)."
+                        },
+                        C: {
+                            trapType: "Wrong Wh-match",
+                            trapLabel: "Bẫy sai từ để hỏi",
+                            trapWords: ["Before the end of the month"],
+                            detail: "Đưa ra thời hạn (When) thay vì địa điểm/cách thức nộp đơn (Where)."
+                        }
+                    },
+                    keywords: ["Where", "submit", "travel expense request"],
+                    vocabulary: [
+                        { word: "submit", pos: "v", ipa: "/səbˈmɪt/", meaning: "nộp, đệ trình" },
+                        { word: "travel expense", pos: "n", ipa: "/ˈtræv.əl ɪkˈspens/", meaning: "chi phí công tác" },
+                        { word: "electronically", pos: "adv", ipa: "/ɪˌlekˈtrɑː.nɪ.kəl.i/", meaning: "bằng phương thức điện tử, trực tuyến" }
+                    ]
+                },
+                {
+                    id: 27,
+                    questionType: "When",
+                    difficulty: "Medium",
+                    question: "When's the receptionist going to return?",
+                    options: {
+                        A: "Right after the lunch break.",
+                        B: "A return ticket, please.",
+                        C: "At the front desk."
+                    },
+                    correctAnswer: "A",
+                    responseType: "Direct",
+                    translation: {
+                        question: "Khi nào nhân viên lễ tân sẽ quay lại?",
+                        A: "Ngay sau giờ nghỉ trưa.",
+                        B: "Cho tôi một vé khứ hồi nhé.",
+                        C: "Tại quầy lễ tân."
+                    },
+                    explanation: "Câu hỏi When hỏi thời điểm lễ tân quay trở lại. Phương án A trả lời trực tiếp bằng mốc thời gian rõ ràng (Right after the lunch break – ngay sau giờ nghỉ trưa).",
+                    distractorAnalysis: {
+                        B: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["return"],
+                            detail: "Lặp từ return nhưng đổi nghĩa từ động từ 'quay lại' sang 'return ticket' (vé khứ hồi)."
+                        },
+                        C: {
+                            trapType: "Wrong Wh-match",
+                            trapLabel: "Bẫy sai từ để hỏi",
+                            trapWords: ["At the front desk"],
+                            detail: "At the front desk chỉ nơi làm việc (Where) của lễ tân, không trả lời về thời gian (When)."
+                        }
+                    },
+                    keywords: ["When's", "receptionist", "return"],
+                    vocabulary: [
+                        { word: "receptionist", pos: "n", ipa: "/rɪˈsep.ʃən.ɪst/", meaning: "nhân viên lễ tân" },
+                        { word: "lunch break", pos: "n", ipa: "/ˈlʌntʃ breɪk/", meaning: "giờ nghỉ trưa" },
+                        { word: "return ticket", pos: "n", ipa: "/rɪˈtɜːrn ˈtɪk.ɪt/", meaning: "vé khứ hồi" }
+                    ]
+                },
+                {
+                    id: 28,
+                    questionType: "Where",
+                    difficulty: "Hard",
+                    question: "Where can I view the confidential personnel records?",
+                    options: {
+                        A: "I use my personal phone.",
+                        B: "Only the supervisor has access to those.",
+                        C: "Yes, I recorded the interview."
+                    },
+                    correctAnswer: "B",
+                    responseType: "Indirect",
+                    translation: {
+                        question: "Tôi có thể xem hồ sơ nhân sự bảo mật ở đâu?",
+                        A: "Tôi dùng điện thoại cá nhân của mình.",
+                        B: "Chỉ có người giám sát mới có quyền truy cập vào chúng.",
+                        C: "Vâng, tôi đã ghi âm buổi phỏng vấn."
+                    },
+                    explanation: "Đáp án gián tiếp: Người trả lời không chỉ vị trí lưu hồ sơ mà nêu quy định phân quyền (Only the supervisor has access to those). Qua đó người hỏi hiểu rằng mình không tự xem được mà phải thông qua giám sát.",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Similar-sounding Words",
+                            trapLabel: "Bẫy gần âm",
+                            trapWords: ["personal"],
+                            detail: "Personal (/ˈpɜːr.sən.əl/ – cá nhân) phát âm rất giống personnel (/ˌpɜːr.sənˈel/ – nhân sự) nhưng khác hẳn nghĩa."
+                        },
+                        C: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["Yes", "recorded"],
+                            detail: "Dùng từ cùng gốc recorded/records và mở đầu bằng Yes, không khớp với câu hỏi Where."
+                        }
+                    },
+                    keywords: ["Where", "view", "confidential", "personnel records"],
+                    vocabulary: [
+                        { word: "confidential", pos: "adj", ipa: "/ˌkɑːn.fəˈden.ʃəl/", meaning: "bảo mật, tuyệt mật" },
+                        { word: "personnel", pos: "n", ipa: "/ˌpɜːr.sənˈel/", meaning: "nhân sự, cán bộ nhân viên" },
+                        { word: "have access to", pos: "v", ipa: "/hæv ˈæk.ses tuː/", meaning: "có quyền truy cập vào" }
+                    ]
+                },
+                {
+                    id: 29,
+                    questionType: "When",
+                    difficulty: "Hard",
+                    question: "When is the new promotional material going to be released?",
+                    options: {
+                        A: "He got a promotion last month.",
+                        B: "At the reception desk.",
+                        C: "The design still needs a few revisions."
+                    },
+                    correctAnswer: "C",
+                    responseType: "Indirect",
+                    translation: {
+                        question: "Khi nào ấn phẩm quảng bá mới sẽ được phát hành?",
+                        A: "Anh ấy được thăng chức vào tháng trước.",
+                        B: "Tại bàn lễ tân.",
+                        C: "Bản thiết kế vẫn cần thêm một vài chỉnh sửa."
+                    },
+                    explanation: "Đáp án gián tiếp: Việc bản thiết kế vẫn cần chỉnh sửa (still needs a few revisions) giải thích rằng tài liệu chưa hoàn tất nên chưa thể phát hành hay chốt ngày công bố ngay.",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["promotion"],
+                            detail: "Dùng từ cùng gốc promotion/promotional nhưng chuyển sang nghĩa 'thăng chức' và nói về quá khứ (last month)."
+                        },
+                        B: {
+                            trapType: "Wrong Wh-match",
+                            trapLabel: "Bẫy sai từ để hỏi",
+                            trapWords: ["At the reception desk"],
+                            detail: "Chỉ địa điểm (Where) thay vì thời điểm phát hành (When)."
+                        }
+                    },
+                    keywords: ["When", "promotional material", "released"],
+                    vocabulary: [
+                        { word: "promotional material", pos: "n", ipa: "/prəˈmoʊ.ʃən.əl məˈtɪr.i.əl/", meaning: "tài liệu/ấn phẩm quảng bá" },
+                        { word: "release", pos: "v", ipa: "/rɪˈliːs/", meaning: "phát hành, công bố" },
+                        { word: "revision", pos: "n", ipa: "/rɪˈvɪʒ.ən/", meaning: "bản chỉnh sửa, sự sửa đổi" }
+                    ]
+                },
+                {
+                    id: 30,
+                    questionType: "Where",
+                    difficulty: "Hard",
+                    question: "Where can I get a replacement part for this stove?",
+                    options: {
+                        A: "A recipe for baked chicken.",
+                        B: "They stopped making parts for that model.",
+                        C: "I've already turned the stove off."
+                    },
+                    correctAnswer: "B",
+                    responseType: "Indirect",
+                    translation: {
+                        question: "Tôi có thể mua linh kiện thay thế cho chiếc bếp này ở đâu?",
+                        A: "Một công thức làm món gà nướng.",
+                        B: "Họ đã ngừng sản xuất linh kiện cho dòng bếp đó rồi.",
+                        C: "Tôi đã tắt bếp rồi."
+                    },
+                    explanation: "Đáp án gián tiếp: Thông tin hãng đã ngừng sản xuất linh kiện cho mẫu bếp đó (stopped making parts for that model) ngụ ý rằng người hỏi sẽ không thể tìm mua được linh kiện thay thế ở đâu cả.",
+                    distractorAnalysis: {
+                        A: {
+                            trapType: "Topic/Association Trap",
+                            trapLabel: "Bẫy cùng trường nghĩa",
+                            trapWords: ["recipe", "baked chicken"],
+                            detail: "Công thức nấu ăn liên quan đến bếp (stove) nhưng không trả lời câu hỏi tìm mua linh kiện ở đâu."
+                        },
+                        C: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["stove"],
+                            detail: "Lặp lại từ stove nhưng nói về việc tắt bếp, hoàn toàn không liên quan đến nơi mua linh kiện."
+                        }
+                    },
+                    keywords: ["Where", "get", "replacement part", "stove"],
+                    vocabulary: [
+                        { word: "replacement part", pos: "n", ipa: "/rɪˈpleɪs.mənt pɑːrt/", meaning: "linh kiện thay thế" },
+                        { word: "stove", pos: "n", ipa: "/stoʊv/", meaning: "bếp nấu" }
+                    ]
+                },
+                {
+                    id: 31,
+                    questionType: "When",
+                    difficulty: "Hard",
+                    question: "When are we going to hire additional personnel?",
+                    options: {
+                        A: "The president hasn't approved the budget yet.",
+                        B: "A higher monthly fee.",
+                        C: "In the personnel department."
+                    },
+                    correctAnswer: "A",
+                    responseType: "Indirect",
+                    translation: {
+                        question: "Khi nào chúng ta sẽ tuyển dụng thêm nhân sự?",
+                        A: "Chủ tịch vẫn chưa phê duyệt ngân sách.",
+                        B: "Một mức phí hàng tháng cao hơn.",
+                        C: "Ở phòng nhân sự."
+                    },
+                    explanation: "Đáp án gián tiếp: Vì chủ tịch chưa duyệt ngân sách (hasn't approved the budget yet), công ty chưa thể tiến hành tuyển dụng ngay hay xác định thời điểm tuyển thêm người.",
+                    distractorAnalysis: {
+                        B: {
+                            trapType: "Similar-sounding Words",
+                            trapLabel: "Bẫy gần âm",
+                            trapWords: ["higher"],
+                            detail: "Higher (/ˈhaɪ.ər/ – cao hơn) phát âm đồng âm với hire (/ˈhaɪ.ər/ – tuyển dụng) để đánh lừa thí sinh."
+                        },
+                        C: {
+                            trapType: "Word Repetition Trap",
+                            trapLabel: "Bẫy lặp từ",
+                            trapWords: ["personnel"],
+                            detail: "Lặp lại từ personnel và trả lời về địa điểm phòng ban (Where) thay vì thời gian (When)."
+                        }
+                    },
+                    keywords: ["When", "hire", "additional personnel"],
+                    vocabulary: [
+                        { word: "hire", pos: "v", ipa: "/haɪər/", meaning: "tuyển dụng, thuê" },
+                        { word: "additional", pos: "adj", ipa: "/əˈdɪʃ.ən.əl/", meaning: "thêm, bổ sung" },
+                        { word: "budget", pos: "n", ipa: "/ˈbʌdʒ.ɪt/", meaning: "ngân sách" }
+                    ]
+                }
+            ]
+        }
+    };
+
+    const NUMBER_WORDS = {
+        7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve",
+        13: "thirteen", 14: "fourteen", 15: "fifteen", 16: "sixteen", 17: "seventeen",
+        18: "eighteen", 19: "nineteen", 20: "twenty", 21: "twenty-one", 22: "twenty-two",
+        23: "twenty-three", 24: "twenty-four", 25: "twenty-five", 26: "twenty-six",
+        27: "twenty-seven", 28: "twenty-eight", 29: "twenty-nine", 30: "thirty", 31: "thirty-one"
+    };
+
+    const SPEED_OPTIONS = [
+        { value: 0.6, label: "0.6x – Very Slow" },
+        { value: 0.7, label: "0.7x – Slow" },
+        { value: 0.8, label: "0.8x – Learning Speed" },
+        { value: 0.9, label: "0.9x – Moderate" },
+        { value: 1.0, label: "1.0x – Normal" },
+        { value: 1.1, label: "1.1x – Advanced" }
+    ];
+
+    const TRAP_META = {
+        "Word Repetition Trap": "Bẫy lặp từ",
+        "Similar-sounding Words": "Bẫy gần âm",
+        "Topic/Association Trap": "Bẫy cùng trường nghĩa",
+        "Wrong Wh-match": "Bẫy sai từ để hỏi",
+        "Pronoun/Tense Mismatch": "Bẫy sai đối tượng / thì",
+        "Unrelated Response": "Phản hồi không phù hợp ngữ cảnh"
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = "toeic_part2_when_where_v1";
+    const NOTES_KEY = "toeic_part2_when_where_notes_v1";
+
+    const currentTest = PRACTICE_TESTS.test01;
+
+    const AppState = {
+        view: "home", // 'home' | 'practice' | 'test' | 'results'
+        activeQuestionIds: currentTest.questions.map(q => q.id),
+        currentIndex: 0,
+        answers: {}, // { [questionId]: 'A' | 'B' | 'C' }
+        bookmarks: [], // array of questionIds
+        wrongHistory: [], // array of questionIds
+        scoreHistory: [], // [{ date, mode, correct, total, accuracy, elapsedSec }]
+
+        // Practice UI toggles (per question or global)
+        showTranscript: false,
+        showExplanation: false,
+        showVocab: true,
+
+        // Audio & Voice settings
+        speechSupported: typeof window !== "undefined" && "speechSynthesis" in window,
+        voicesLoaded: false,
+        englishVoices: [],
+        voicePool: [], // categorized voices for alternating
+        voiceMode: "auto", // 'auto' or voiceURI
+        practiceSpeed: 0.8,
+        testSpeed: 1.0,
+
+        // Playback runtime
+        isPlaying: false,
+        isPaused: false,
+        playingSegment: "", // 'directions' | 'number' | 'question' | 'A' | 'B' | 'C' | 'countdown' | ''
+        playbackToken: 0,
+        activeTimers: [],
+
+        // Test mode runtime
+        testStarted: false,
+        testCompleted: false,
+        testCountdownMs: 0,
+        testCountdownInterval: null,
+        sessionStartTime: null,
+        elapsedSeconds: 0,
+
+        // Review filter from Results Dashboard
+        reviewFilterLabel: "", // e.g., "Ôn tập câu sai" | "Câu đã đánh dấu"
+        pendingNavTarget: null,
+
+        // Saved session snapshot for Resume Banner
+        savedSnapshot: null
+    };
+
+    function safeGetStorage(key) {
+        try {
+            return localStorage.getItem(key);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function safeSetStorage(key, value) {
+        try {
+            localStorage.setItem(key, value);
+        } catch (e) {
+            // Ignore quota or privacy mode errors gracefully
+        }
+    }
+
+    function safeRemoveStorage(key) {
+        try {
+            localStorage.removeItem(key);
+        } catch (e) {}
+    }
+
+    function saveProgress() {
+        const payload = {
+            lastView: AppState.view === "test" && !AppState.testCompleted ? "practice" : AppState.view,
+            activeQuestionIds: AppState.activeQuestionIds,
+            currentIndex: AppState.currentIndex,
+            answers: AppState.answers,
+            bookmarks: AppState.bookmarks,
+            wrongHistory: AppState.wrongHistory,
+            scoreHistory: AppState.scoreHistory.slice(0, 20),
+            voiceMode: AppState.voiceMode,
+            practiceSpeed: AppState.practiceSpeed,
+            testSpeed: AppState.testSpeed,
+            elapsedSeconds: AppState.elapsedSeconds,
+            reviewFilterLabel: AppState.reviewFilterLabel,
+            updatedAt: Date.now()
+        };
+        safeSetStorage(STORAGE_KEY, JSON.stringify(payload));
+    }
+
+    function loadProgress() {
+        const raw = safeGetStorage(STORAGE_KEY);
+        if (!raw) return;
+        try {
+            const data = JSON.parse(raw);
+            if (Array.isArray(data.bookmarks)) AppState.bookmarks = data.bookmarks;
+            if (Array.isArray(data.wrongHistory)) AppState.wrongHistory = data.wrongHistory;
+            if (Array.isArray(data.scoreHistory)) AppState.scoreHistory = data.scoreHistory;
+            if (typeof data.voiceMode === "string") AppState.voiceMode = data.voiceMode;
+            if (typeof data.practiceSpeed === "number") AppState.practiceSpeed = data.practiceSpeed;
+            if (typeof data.testSpeed === "number") AppState.testSpeed = data.testSpeed;
+
+            const answeredCount = data.answers ? Object.keys(data.answers).length : 0;
+            if (answeredCount > 0) {
+                AppState.savedSnapshot = data;
+                const banner = document.getElementById("resume-banner");
+                const text = document.getElementById("resume-banner-text");
+                const qId = (data.activeQuestionIds && data.activeQuestionIds[data.currentIndex]) || 7;
+                text.innerHTML = `Phát hiện phiên luyện tập trước (đã trả lời <strong>${answeredCount}/${(data.activeQuestionIds || []).length || 25}</strong> câu, đang ở <strong>Câu ${qId}</strong>).`;
+                banner.classList.remove("hidden");
+            }
+        } catch (e) {
+            console.warn("Could not parse saved progress:", e);
+        }
+    }
+
+    window.resumeSavedSession = function() {
+        if (!AppState.savedSnapshot) return;
+        const data = AppState.savedSnapshot;
+        AppState.activeQuestionIds = Array.isArray(data.activeQuestionIds) && data.activeQuestionIds.length
+            ? data.activeQuestionIds
+            : currentTest.questions.map(q => q.id);
+        AppState.currentIndex = Math.min(data.currentIndex || 0, AppState.activeQuestionIds.length - 1);
+        AppState.answers = data.answers || {};
+        AppState.elapsedSeconds = data.elapsedSeconds || 0;
+        AppState.reviewFilterLabel = data.reviewFilterLabel || "";
+        AppState.sessionStartTime = Date.now() - AppState.elapsedSeconds * 1000;
+        AppState.showTranscript = false;
+        AppState.showExplanation = false;
+        AppState.view = "practice";
+        document.getElementById("resume-banner").classList.add("hidden");
+        renderAll();
+        showToast("Đã khôi phục phiên luyện tập gần nhất.", "info");
+    };
+
+    window.dismissResumeBanner = function() {
+        document.getElementById("resume-banner").classList.add("hidden");
+        AppState.savedSnapshot = null;
+    };
+
+    // =========================================================================
+    // 3. WEB SPEECH API & VOICE ENGINE (STRICT SEQUENCING, ZERO OVERLAP)
+    // =========================================================================
+    function showSpeechWarning(msg) {
+        const banner = document.getElementById("speech-warning-banner");
+        const textEl = document.getElementById("speech-warning-text");
+        if (banner && textEl) {
+            textEl.textContent = msg;
+            banner.classList.remove("hidden");
+        }
+    }
+
+    function classifyVoice(v) {
+        const lang = (v.lang || "").toLowerCase();
+        const name = (v.name || "").toLowerCase();
+        let accent = "Other";
+        if (lang.includes("en-us") || name.includes("us") || name.includes("united states") || name.includes("american")) accent = "US";
+        else if (lang.includes("en-gb") || name.includes("uk") || name.includes("british") || name.includes("great britain")) accent = "UK";
+        else if (lang.includes("en-au") || name.includes("australian") || name.includes("karen")) accent = "AU";
+        else if (lang.startsWith("en")) accent = "EN";
+
+        const femaleHints = ["female", "zira", "samantha", "victoria", "karen", "moira", "tessa", "hazel", "susan", "aria", "jenny", "sonia", "libby", "natasha", "serena", "fiona", "emma", "amy", "joanna", "kendra", "kimberly", "salli", "google us english"];
+        const maleHints = ["male", "david", "mark", "george", "daniel", "alex", "guy", "ryan", "william", "james", "richard", "oliver", "arthur", "brian", "matthew", "joey", "fred"];
+
+        let gender = "Neutral";
+        if (maleHints.some(h => name.includes(h))) gender = "Male";
+        else if (femaleHints.some(h => name.includes(h))) gender = "Female";
+
+        return { voice: v, accent, gender, label: `${v.name} (${v.lang})` };
+    }
+
+    function loadVoices() {
+        if (!AppState.speechSupported) {
+            showSpeechWarning("Trình duyệt của bạn không hỗ trợ Web Speech API. Vui lòng sử dụng Google Chrome hoặc Microsoft Edge phiên bản mới nhất để nghe âm thanh.");
+            return;
+        }
+        try {
+            const allVoices = window.speechSynthesis.getVoices() || [];
+            const enVoices = allVoices.filter(v => (v.lang || "").toLowerCase().startsWith("en"));
+
+            if (enVoices.length === 0) {
+                AppState.voicesLoaded = false;
+                return;
+            }
+
+            AppState.englishVoices = enVoices;
+            AppState.voicesLoaded = true;
+
+            const classified = enVoices.map(classifyVoice);
+            // Prioritize preferred accents: US, UK, AU, then others
+            const priorityOrder = { US: 1, UK: 2, AU: 3, EN: 4, Other: 5 };
+            classified.sort((a, b) => (priorityOrder[a.accent] || 9) - (priorityOrder[b.accent] || 9));
+
+            // Deduplicate by accent+gender while keeping variety
+            const pool = [];
+            const buckets = ["US-Female", "US-Male", "UK-Male", "UK-Female", "AU-Female", "AU-Male"];
+            buckets.forEach(b => {
+                const [acc, gen] = b.split("-");
+                const match = classified.find(c => c.accent === acc && c.gender === gen && !pool.includes(c));
+                if (match) pool.push(match);
+            });
+            // Add any remaining distinct English voices up to 8
+            classified.forEach(c => {
+                if (pool.length < 8 && !pool.includes(c)) pool.push(c);
+            });
+
+            AppState.voicePool = pool;
+
+            // Validate saved voiceMode
+            if (AppState.voiceMode !== "auto" && !enVoices.some(v => v.voiceURI === AppState.voiceMode)) {
+                AppState.voiceMode = "auto";
+            }
+
+            const warn = document.getElementById("speech-warning-banner");
+            if (warn) warn.classList.add("hidden");
+
+            renderLeftPanel();
+        } catch (err) {
+            showSpeechWarning("Không thể tải danh sách giọng đọc từ trình duyệt. Hệ thống sẽ dùng giọng tiếng Anh mặc định.");
+        }
+    }
+
+    function initSpeechEngine() {
+        if (!AppState.speechSupported) {
+            showSpeechWarning("Trình duyệt hiện tại không hỗ trợ Web Speech API. Hãy mở website bằng Google Chrome để luyện nghe.");
+            return;
+        }
+        loadVoices();
+        if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+            window.speechSynthesis.onvoiceschanged = () => {
+                loadVoices();
+            };
+        }
+        // Safety check after 1.5s if voices still empty
+        setTimeout(() => {
+            if (!AppState.voicesLoaded) {
+                loadVoices();
+                if (!AppState.voicesLoaded) {
+                    showSpeechWarning("Chưa tìm thấy giọng đọc tiếng Anh cài sẵn trên thiết bị. Trình duyệt sẽ dùng giọng mặc định (en-US) khi bạn nhấn Play.");
+                }
+            }
+        }, 1500);
+    }
+
+    function getVoicesForQuestion(questionId) {
+        if (!AppState.englishVoices.length) {
+            return { qVoice: null, rVoice: null, qLabel: "Default (en-US)", rLabel: "Default (en-US)" };
+        }
+        if (AppState.voiceMode !== "auto") {
+            const chosen = AppState.englishVoices.find(v => v.voiceURI === AppState.voiceMode) || AppState.englishVoices[0];
+            const pool = AppState.voicePool;
+            const alt = pool.find(p => p.voice.voiceURI !== chosen.voiceURI)?.voice || chosen;
+            return {
+                qVoice: chosen,
+                rVoice: alt,
+                qLabel: chosen.name,
+                rLabel: alt.name
+            };
+        }
+        const pool = AppState.voicePool.length ? AppState.voicePool : AppState.englishVoices.map(classifyVoice);
+        const idxQ = (questionId - 7) % pool.length;
+        // Pick a different voice (preferably different gender or accent) for responses
+        let idxR = (idxQ + 1) % pool.length;
+        for (let offset = 1; offset < pool.length; offset++) {
+            const candidate = pool[(idxQ + offset) % pool.length];
+            if (candidate.gender !== pool[idxQ].gender || candidate.accent !== pool[idxQ].accent) {
+                idxR = (idxQ + offset) % pool.length;
+                break;
+            }
+        }
+        return {
+            qVoice: pool[idxQ].voice,
+            rVoice: pool[idxR].voice,
+            qLabel: `${pool[idxQ].accent} ${pool[idxQ].gender !== "Neutral" ? pool[idxQ].gender : ""}`.trim() + ` (${pool[idxQ].voice.name.split(" ").slice(0, 3).join(" ")})`,
+            rLabel: `${pool[idxR].accent} ${pool[idxR].gender !== "Neutral" ? pool[idxR].gender : ""}`.trim() + ` (${pool[idxR].voice.name.split(" ").slice(0, 3).join(" ")})`
+        };
+    }
+
+    function clearAllTimers() {
+        AppState.activeTimers.forEach(t => clearTimeout(t));
+        AppState.activeTimers = [];
+        if (AppState.testCountdownInterval) {
+            clearInterval(AppState.testCountdownInterval);
+            AppState.testCountdownInterval = null;
+        }
+        AppState.testCountdownMs = 0;
+    }
+
+    function stopAudio() {
+        AppState.playbackToken++;
+        clearAllTimers();
+        if (AppState.speechSupported) {
+            try {
+                window.speechSynthesis.cancel();
+            } catch (e) {}
+        }
+        window._activeUtterance = null;
+        AppState.isPlaying = false;
+        AppState.isPaused = false;
+        AppState.playingSegment = "";
+        updateAudioStatusUI();
+    }
+
+    function scheduleDelay(ms, token, callback) {
+        const id = setTimeout(() => {
+            if (token !== AppState.playbackToken) return;
+            callback();
+        }, ms);
+        AppState.activeTimers.push(id);
+    }
+
+    function speakUtterance(text, voice, rate, token) {
+        return new Promise((resolve, reject) => {
+            if (token !== AppState.playbackToken) {
+                resolve("cancelled");
+                return;
+            }
+            if (!AppState.speechSupported) {
+                reject(new Error("Web Speech API not supported"));
+                return;
+            }
+            try {
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = voice ? voice.lang : "en-US";
+                if (voice) utter.voice = voice;
+                utter.rate = rate;
+                utter.pitch = 1.0;
+                utter.volume = 1.0;
+
+                // Keep global reference to prevent Chrome GC bug dropping onend
+                window._activeUtterance = utter;
+
+                let settled = false;
+                const finish = (status) => {
+                    if (settled) return;
+                    settled = true;
+                    if (window._activeUtterance === utter) window._activeUtterance = null;
+                    resolve(status);
+                };
+
+                utter.onend = () => finish("ended");
+                utter.onerror = (ev) => {
+                    if (ev.error === "interrupted" || ev.error === "canceled") {
+                        finish("cancelled");
+                    } else {
+                        finish("error");
+                    }
+                };
+
+                window.speechSynthesis.speak(utter);
+            } catch (err) {
+                reject(err);
+            }
+        });
+    }
+
+    async function runSequence(steps, onComplete) {
+        stopAudio();
+        const token = AppState.playbackToken;
+        AppState.isPlaying = true;
+        AppState.isPaused = false;
+        updateAudioStatusUI();
+
+        const rate = AppState.view === "test" ? AppState.testSpeed : AppState.practiceSpeed;
+
+        for (let i = 0; i < steps.length; i++) {
+            if (token !== AppState.playbackToken) return;
+            const step = steps[i];
+
+            if (step.type === "speak") {
+                AppState.playingSegment = step.segment || "";
+                updateAudioStatusUI();
+                try {
+                    const result = await speakUtterance(step.text, step.voice, rate, token);
+                    if (result === "cancelled" || token !== AppState.playbackToken) return;
+                    if (result === "error") {
+                        showToast("Có lỗi khi phát âm đoạn này. Vui lòng thử lại hoặc đổi giọng đọc.", "error");
+                        stopAudio();
+                        return;
+                    }
+                } catch (e) {
+                    showToast("Trình duyệt không thể phát âm thanh.", "error");
+                    stopAudio();
+                    return;
+                }
+            } else if (step.type === "pause") {
+                await new Promise(resolve => {
+                    scheduleDelay(step.ms, token, resolve);
+                });
+                if (token !== AppState.playbackToken) return;
+            }
+        }
+
+        if (token !== AppState.playbackToken) return;
+        AppState.isPlaying = false;
+        AppState.isPaused = false;
+        AppState.playingSegment = "";
+        updateAudioStatusUI();
+        if (typeof onComplete === "function") onComplete(token);
+    }
+
+    function buildFullQuestionSteps(q) {
+        const { qVoice, rVoice } = getVoicesForQuestion(q.id);
+        const numWord = NUMBER_WORDS[q.id] || String(q.id);
+        return [
+            { type: "speak", text: `Number ${numWord}.`, voice: qVoice, segment: "number" },
+            { type: "pause", ms: 500 },
+            { type: "speak", text: q.question, voice: qVoice, segment: "question" },
+            { type: "pause", ms: 1000 },
+            { type: "speak", text: `A. ${q.options.A}`, voice: rVoice, segment: "A" },
+            { type: "pause", ms: 700 },
+            { type: "speak", text: `B. ${q.options.B}`, voice: rVoice, segment: "B" },
+            { type: "pause", ms: 700 },
+            { type: "speak", text: `C. ${q.options.C}`, voice: rVoice, segment: "C" }
+        ];
+    }
+
+    // Practice Mode Playback Actions
+    window.playCurrentQuestionFull = function() {
+        const q = getCurrentQuestion();
+        if (!q) return;
+        runSequence(buildFullQuestionSteps(q));
+    };
+
+    window.togglePlayPausePractice = function() {
+        if (AppState.view !== "practice") return;
+        if (!AppState.speechSupported) {
+            showToast("Trình duyệt không hỗ trợ phát âm.", "error");
+            return;
+        }
+        if (AppState.isPlaying && !AppState.isPaused) {
+            try {
+                window.speechSynthesis.pause();
+                AppState.isPaused = true;
+                updateAudioStatusUI();
+            } catch (e) {
+                stopAudio();
+            }
+        } else if (AppState.isPlaying && AppState.isPaused) {
+            try {
+                window.speechSynthesis.resume();
+                AppState.isPaused = false;
+                updateAudioStatusUI();
+            } catch (e) {
+                playCurrentQuestionFull();
+            }
+        } else {
+            playCurrentQuestionFull();
+        }
+    };
+
+    window.replaySegment = function(part) {
+        if (AppState.view !== "practice") return;
+        const q = getCurrentQuestion();
+        if (!q) return;
+        const { qVoice, rVoice } = getVoicesForQuestion(q.id);
+        if (part === "all") {
+            runSequence(buildFullQuestionSteps(q));
+        } else if (part === "question") {
+            runSequence([{ type: "speak", text: q.question, voice: qVoice, segment: "question" }]);
+        } else if (["A", "B", "C"].includes(part)) {
+            runSequence([{ type: "speak", text: `${part}. ${q.options[part]}`, voice: rVoice, segment: part }]);
+        }
+    };
+
+    window.speakVocabWord = function(word) {
+        if (!AppState.speechSupported) {
+            showToast("Trình duyệt không hỗ trợ phát âm.", "error");
+            return;
+        }
+        const voice = AppState.voicePool[0]?.voice || AppState.englishVoices[0] || null;
+        runSequence([{ type: "speak", text: word, voice, segment: "vocab" }]);
+    };
+
+    // =========================================================================
+    // 4. TEST MODE ENGINE (DIRECTIONS -> AUTO PLAY Q7..Q31 -> 5S COUNTDOWN)
+    // =========================================================================
+    window.startTestModeExam = function() {
+        stopAudio();
+        AppState.activeQuestionIds = currentTest.questions.map(q => q.id);
+        AppState.currentIndex = 0;
+        AppState.answers = {};
+        AppState.testStarted = true;
+        AppState.testCompleted = false;
+        AppState.sessionStartTime = Date.now();
+        AppState.elapsedSeconds = 0;
+        AppState.reviewFilterLabel = "";
+        renderAll();
+
+        const { qVoice } = getVoicesForQuestion(7);
+        const dirSteps = [
+            { type: "speak", text: "Part 2. Directions.", voice: qVoice, segment: "directions" },
+            { type: "pause", ms: 500 },
+            { type: "speak", text: currentTest.directions, voice: qVoice, segment: "directions" },
+            { type: "pause", ms: 1200 }
+        ];
+
+        runSequence(dirSteps, (token) => {
+            if (token !== AppState.playbackToken || AppState.view !== "test") return;
+            playCurrentTestQuestion();
+        });
+    };
+
+    function playCurrentTestQuestion() {
+        if (AppState.view !== "test" || !AppState.testStarted) return;
+        const q = getCurrentQuestion();
+        if (!q) {
+            finishTestMode();
+            return;
+        }
+        renderAll();
+        const steps = buildFullQuestionSteps(q);
+        runSequence(steps, (token) => {
+            if (token !== AppState.playbackToken || AppState.view !== "test") return;
+            // ONLY start 5-second countdown AFTER Option C finishes speaking
+            startTestFiveSecondCountdown(token);
+        });
+    }
+
+    function startTestFiveSecondCountdown(token) {
+        const TOTAL_MS = 5000;
+        const start = Date.now();
+        AppState.playingSegment = "countdown";
+        AppState.testCountdownMs = TOTAL_MS;
+        updateAudioStatusUI();
+        updateCountdownBarUI(TOTAL_MS, TOTAL_MS);
+
+        AppState.testCountdownInterval = setInterval(() => {
+            if (token !== AppState.playbackToken || AppState.view !== "test") {
+                clearInterval(AppState.testCountdownInterval);
+                AppState.testCountdownInterval = null;
+                return;
+            }
+            const elapsed = Date.now() - start;
+            const remaining = Math.max(0, TOTAL_MS - elapsed);
+            AppState.testCountdownMs = remaining;
+            updateCountdownBarUI(remaining, TOTAL_MS);
+
+            if (remaining <= 0) {
+                clearInterval(AppState.testCountdownInterval);
+                AppState.testCountdownInterval = null;
+                AppState.playingSegment = "";
+                advanceTestQuestion();
+            }
+        }, 50);
+    }
+
+    function advanceTestQuestion() {
+        if (AppState.currentIndex < AppState.activeQuestionIds.length - 1) {
+            AppState.currentIndex++;
+            playCurrentTestQuestion();
+        } else {
+            finishTestMode();
+        }
+    }
+
+    function finishTestMode() {
+        stopAudio();
+        AppState.testStarted = false;
+        AppState.testCompleted = true;
+        if (AppState.sessionStartTime) {
+            AppState.elapsedSeconds = Math.max(1, Math.round((Date.now() - AppState.sessionStartTime) / 1000));
+        }
+        recordSessionToHistory("Test Mode");
+        AppState.view = "results";
+        saveProgress();
+        renderAll();
+        showToast("Đã hoàn thành bài thi Test Mode! Xem phân tích kết quả bên dưới.", "success");
+    }
+
+    // =========================================================================
+    // 5. HELPERS & SCORING / ANALYTICS
+    // =========================================================================
+    function getQuestionById(id) {
+        return currentTest.questions.find(q => q.id === id);
+    }
+
+    function getCurrentQuestion() {
+        const id = AppState.activeQuestionIds[AppState.currentIndex];
+        return getQuestionById(id);
+    }
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function highlightWords(text, words, cssClass) {
+        let html = escapeHtml(text);
+        if (!Array.isArray(words) || !words.length) return html;
+        const sorted = [...words].sort((a, b) => b.length - a.length);
+        sorted.forEach(w => {
+            const escapedW = escapeHtml(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const regex = new RegExp(`(${escapedW})`, "gi");
+            html = html.replace(regex, `<span class="${cssClass}">$1</span>`);
+        });
+        return html;
+    }
+
+    function formatDuration(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return `${m} phút ${rem < 10 ? "0" : ""}${rem} giây`;
+    }
+
+    function computeStats(questionIds = currentTest.questions.map(q => q.id)) {
+        const stats = {
+            total: questionIds.length,
+            correct: 0,
+            incorrect: 0,
+            unanswered: 0,
+            accuracy: 0,
+            when: { total: 0, correct: 0, directTotal: 0, directCorrect: 0, indirectTotal: 0, indirectCorrect: 0 },
+            where: { total: 0, correct: 0, directTotal: 0, directCorrect: 0, indirectTotal: 0, indirectCorrect: 0 },
+            traps: {}
+        };
+
+        questionIds.forEach(id => {
+            const q = getQuestionById(id);
+            if (!q) return;
+            const userAns = AppState.answers[id];
+            const isCorrect = userAns === q.correctAnswer;
+            const isDirect = q.responseType === "Direct";
+            const bucket = q.questionType === "When" ? stats.when : stats.where;
+
+            bucket.total++;
+            if (isDirect) bucket.directTotal++;
+            else bucket.indirectTotal++;
+
+            if (!userAns) {
+                stats.unanswered++;
+            } else if (isCorrect) {
+                stats.correct++;
+                bucket.correct++;
+                if (isDirect) bucket.directCorrect++;
+                else bucket.indirectCorrect++;
+            } else {
+                stats.incorrect++;
+                const analysis = q.distractorAnalysis && q.distractorAnalysis[userAns];
+                if (analysis && analysis.trapType) {
+                    stats.traps[analysis.trapType] = (stats.traps[analysis.trapType] || 0) + 1;
+                }
+            }
+        });
+
+        stats.accuracy = stats.total ? Math.round((stats.correct / stats.total) * 100) : 0;
+        return stats;
+    }
+
+    function recordSessionToHistory(modeName) {
+        const stats = computeStats(AppState.activeQuestionIds);
+        // Update wrongHistory
+        const wrongSet = new Set(AppState.wrongHistory);
+        AppState.activeQuestionIds.forEach(id => {
+            const q = getQuestionById(id);
+            const ans = AppState.answers[id];
+            if (ans === q.correctAnswer) {
+                wrongSet.delete(id);
+            } else if (ans || modeName === "Test Mode") {
+                wrongSet.add(id);
+            }
+        });
+        AppState.wrongHistory = Array.from(wrongSet).sort((a, b) => a - b);
+
+        AppState.scoreHistory.unshift({
+            date: new Date().toLocaleString("vi-VN"),
+            mode: modeName,
+            correct: stats.correct,
+            total: stats.total,
+            accuracy: stats.accuracy,
+            elapsedSec: AppState.elapsedSeconds
+        });
+        if (AppState.scoreHistory.length > 20) AppState.scoreHistory.pop();
+    }
+
+    // =========================================================================
+    // 6. USER INTERACTIONS (SELECT ANSWER, NAVIGATE, BOOKMARK, RETRY, MODES)
+    // =========================================================================
+    window.selectOption = function(opt) {
+        const q = getCurrentQuestion();
+        if (!q) return;
+
+        if (AppState.view === "test") {
+            if (!AppState.testStarted) return;
+            // Allow changing answer during the current question or 5s countdown
+            AppState.answers[q.id] = opt;
+            renderRightPanel();
+            renderLeftPanel();
+            return;
+        }
+
+        if (AppState.view === "practice") {
+            if (AppState.answers[q.id]) return; // Already answered; user must click Retry Question to re-attempt
+            if (!AppState.sessionStartTime) AppState.sessionStartTime = Date.now();
+            AppState.answers[q.id] = opt;
+            AppState.elapsedSeconds = Math.round((Date.now() - AppState.sessionStartTime) / 1000);
+
+            // Track wrong history immediately
+            const wrongSet = new Set(AppState.wrongHistory);
+            if (opt === q.correctAnswer) wrongSet.delete(q.id);
+            else wrongSet.add(q.id);
+            AppState.wrongHistory = Array.from(wrongSet).sort((a, b) => a - b);
+
+            saveProgress();
+            renderAll();
+        }
+    };
+
+    window.retryCurrentQuestion = function() {
+        if (AppState.view !== "practice") return;
+        const q = getCurrentQuestion();
+        if (!q) return;
+        stopAudio();
+        delete AppState.answers[q.id];
+        AppState.showTranscript = false;
+        AppState.showExplanation = false;
+        saveProgress();
+        renderAll();
+    };
+
+    window.toggleBookmark = function(qId) {
+        const id = qId || (getCurrentQuestion() && getCurrentQuestion().id);
+        if (!id) return;
+        const idx = AppState.bookmarks.indexOf(id);
+        if (idx >= 0) {
+            AppState.bookmarks.splice(idx, 1);
+            showToast(`Đã bỏ đánh dấu câu ${id}.`, "info");
+        } else {
+            AppState.bookmarks.push(id);
+            AppState.bookmarks.sort((a, b) => a - b);
+            showToast(`Đã đánh dấu (Bookmark) câu ${id}.`, "success");
+        }
+        saveProgress();
+        renderAll();
+    };
+
+    window.goToQuestionIndex = function(index) {
+        if (AppState.view === "test") return; // Disallowed in Test Mode
+        if (index < 0 || index >= AppState.activeQuestionIds.length) return;
+        stopAudio();
+        AppState.currentIndex = index;
+        AppState.showTranscript = false;
+        AppState.showExplanation = false;
+        saveProgress();
+        renderAll();
+        const rp = document.getElementById("right-panel");
+        if (rp) rp.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.prevQuestion = function() {
+        if (AppState.currentIndex > 0) goToQuestionIndex(AppState.currentIndex - 1);
+    };
+
+    window.nextQuestion = function() {
+        if (AppState.currentIndex < AppState.activeQuestionIds.length - 1) {
+            goToQuestionIndex(AppState.currentIndex + 1);
+        } else if (AppState.view === "practice") {
+            finishPracticeSession();
+        }
+    };
+
+    window.finishPracticeSession = function() {
+        stopAudio();
+        if (AppState.sessionStartTime) {
+            AppState.elapsedSeconds = Math.max(1, Math.round((Date.now() - AppState.sessionStartTime) / 1000));
+        }
+        recordSessionToHistory(AppState.reviewFilterLabel ? `Practice (${AppState.reviewFilterLabel})` : "Practice Mode");
+        AppState.view = "results";
+        saveProgress();
+        renderAll();
+    };
+
+    window.toggleTranscript = function() {
+        AppState.showTranscript = !AppState.showTranscript;
+        renderRightPanel();
+    };
+
+    window.toggleExplanation = function() {
+        AppState.showExplanation = !AppState.showExplanation;
+        renderRightPanel();
+    };
+
+    window.toggleVocabSection = function() {
+        AppState.showVocab = !AppState.showVocab;
+        renderRightPanel();
+    };
+
+    window.changeSpeed = function(val) {
+        const speed = parseFloat(val);
+        if (isNaN(speed)) return;
+        if (AppState.view === "test") {
+            AppState.testSpeed = speed;
+        } else {
+            AppState.practiceSpeed = speed;
+        }
+        saveProgress();
+        renderLeftPanel();
+        showToast(`Đã đổi tốc độ đọc sang ${speed}x.`, "info");
+    };
+
+    window.changeVoiceMode = function(val) {
+        AppState.voiceMode = val;
+        saveProgress();
+        renderLeftPanel();
+        showToast("Đã cập nhật cài đặt giọng đọc.", "info");
+    };
+
+    // Navigation & Mode Switching
+    window.handleNavSwitch = function(targetView) {
+        if (AppState.view === "test" && AppState.testStarted && targetView !== "test") {
+            AppState.pendingNavTarget = targetView;
+            openModal("leave-test-modal");
+            return;
+        }
+        switchView(targetView);
+    };
+
+    window.confirmLeaveTest = function() {
+        closeModal("leave-test-modal");
+        stopAudio();
+        AppState.testStarted = false;
+        const target = AppState.pendingNavTarget || "home";
+        AppState.pendingNavTarget = null;
+        switchView(target);
+    };
+
+    function switchView(targetView) {
+        stopAudio();
+        AppState.view = targetView;
+        if (targetView === "practice") {
+            if (!AppState.sessionStartTime) AppState.sessionStartTime = Date.now();
+            AppState.showTranscript = false;
+            AppState.showExplanation = false;
+        } else if (targetView === "test") {
+            AppState.testStarted = false;
+            AppState.testCompleted = false;
+        }
+        renderAll();
+        const rp = document.getElementById("right-panel");
+        if (rp) rp.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.startPracticeMode = function(subsetIds = null, label = "", clearAnswersForSubset = false) {
+        stopAudio();
+        AppState.activeQuestionIds = Array.isArray(subsetIds) && subsetIds.length
+            ? subsetIds
+            : currentTest.questions.map(q => q.id);
+        AppState.currentIndex = 0;
+        AppState.reviewFilterLabel = label || "";
+        if (clearAnswersForSubset) {
+            AppState.activeQuestionIds.forEach(id => delete AppState.answers[id]);
+            AppState.sessionStartTime = Date.now();
+            AppState.elapsedSeconds = 0;
+        } else if (!AppState.sessionStartTime) {
+            AppState.sessionStartTime = Date.now();
+        }
+        AppState.showTranscript = false;
+        AppState.showExplanation = false;
+        AppState.view = "practice";
+        saveProgress();
+        renderAll();
+    };
+
+    // Results Dashboard Actions
+    window.reviewAllQuestions = function() {
+        startPracticeMode(currentTest.questions.map(q => q.id), "Xem lại toàn bộ 25 câu", false);
+        AppState.showTranscript = true;
+        AppState.showExplanation = true;
+        renderRightPanel();
+    };
+
+    window.reviewIncorrectAnswers = function() {
+        const wrongIds = currentTest.questions
+            .filter(q => AppState.answers[q.id] !== q.correctAnswer)
+            .map(q => q.id);
+        if (!wrongIds.length) {
+            showToast("Tuyệt vời! Bạn không có câu nào sai hoặc bỏ trống.", "success");
+            return;
+        }
+        startPracticeMode(wrongIds, `Xem lại ${wrongIds.length} câu sai / bỏ trống`, false);
+        AppState.showTranscript = true;
+        AppState.showExplanation = true;
+        renderRightPanel();
+    };
+
+    window.practiceIncorrectAgain = function() {
+        const wrongIds = currentTest.questions
+            .filter(q => AppState.answers[q.id] !== q.correctAnswer)
+            .map(q => q.id);
+        if (!wrongIds.length) {
+            showToast("Bạn đã làm đúng tất cả các câu! Không có câu sai để luyện lại.", "success");
+            return;
+        }
+        startPracticeMode(wrongIds, `Luyện lại ${wrongIds.length} câu sai / bỏ trống`, true);
+        showToast(`Đã tạo phiên luyện tập gồm ${wrongIds.length} câu cần cải thiện.`, "info");
+    };
+
+    window.reviewBookmarkedQuestions = function() {
+        if (!AppState.bookmarks.length) {
+            showToast("Bạn chưa đánh dấu (Bookmark) câu hỏi nào.", "info");
+            return;
+        }
+        startPracticeMode([...AppState.bookmarks], `Ôn tập ${AppState.bookmarks.length} câu đã Bookmark`, false);
+    };
+
+    window.restartFullTest = function() {
+        stopAudio();
+        AppState.activeQuestionIds = currentTest.questions.map(q => q.id);
+        AppState.currentIndex = 0;
+        AppState.answers = {};
+        AppState.elapsedSeconds = 0;
+        AppState.sessionStartTime = null;
+        AppState.testStarted = false;
+        AppState.testCompleted = false;
+        AppState.reviewFilterLabel = "";
+        AppState.view = "test";
+        saveProgress();
+        renderAll();
+    };
+
+    window.confirmResetProgress = function() {
+        stopAudio();
+        safeRemoveStorage(STORAGE_KEY);
+        AppState.activeQuestionIds = currentTest.questions.map(q => q.id);
+        AppState.currentIndex = 0;
+        AppState.answers = {};
+        AppState.bookmarks = [];
+        AppState.wrongHistory = [];
+        AppState.scoreHistory = [];
+        AppState.elapsedSeconds = 0;
+        AppState.sessionStartTime = null;
+        AppState.reviewFilterLabel = "";
+        AppState.testStarted = false;
+        AppState.testCompleted = false;
+        AppState.view = "home";
+        closeModal("reset-modal");
+        document.getElementById("resume-banner").classList.add("hidden");
+        renderAll();
+        showToast("Đã đặt lại toàn bộ dữ liệu học tập.", "success");
+    };
+
+    // =========================================================================
+    // 7. UI RENDERING (LEFT PANEL, RIGHT PANEL, NAV, MODALS, TOASTS)
+    // =========================================================================
+    function renderNavTabs() {
+        document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+            const isActive = btn.dataset.view === AppState.view;
+            if (isActive) {
+                btn.className = "nav-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold transition-all bg-navy-900 text-white shadow-sm";
+            } else {
+                btn.className = "nav-tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-700";
+            }
+        });
+    }
+
+    function renderLeftPanel() {
+        const left = document.getElementById("left-panel");
+        if (!left) return;
+
+        const isTest = AppState.view === "test";
+        const currentSpeed = isTest ? AppState.testSpeed : AppState.practiceSpeed;
+        const activeQ = getCurrentQuestion();
+        const voicePreview = activeQ ? getVoicesForQuestion(activeQ.id) : { qLabel: "Auto", rLabel: "Auto" };
+
+        // Question Navigator (25 cells: 7-31)
+        const navCellsHtml = currentTest.questions.map(q => {
+            const idxInActive = AppState.activeQuestionIds.indexOf(q.id);
+            const inCurrentSession = idxInActive !== -1;
+            const isCurrent = (AppState.view === "practice" || AppState.view === "test") && activeQ && activeQ.id === q.id;
+            const userAns = AppState.answers[q.id];
+            const isBookmarked = AppState.bookmarks.includes(q.id);
+
+            let cellStyle = "bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200";
+            if (!inCurrentSession && AppState.view === "practice") {
+                cellStyle = "bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed";
+            } else if (isCurrent) {
+                cellStyle = "bg-blue-600 text-white border-blue-700 ring-2 ring-blue-200 font-bold shadow-sm";
+            } else if (isTest) {
+                // Test mode: never reveal right/wrong, only answered vs unanswered
+                if (userAns) cellStyle = "bg-navy-800 text-white border-navy-900 font-semibold";
+                else cellStyle = "bg-slate-100 text-slate-500 border-slate-200";
+            } else {
+                // Practice / Home / Results: show green (correct) / red (wrong) / gray (unanswered)
+                if (userAns) {
+                    if (userAns === q.correctAnswer) {
+                        cellStyle = "bg-emerald-500 text-white border-emerald-600 font-semibold";
+                    } else {
+                        cellStyle = "bg-red-500 text-white border-red-600 font-semibold";
+                    }
+                }
+            }
+
+            const clickable = !isTest && inCurrentSession;
+            const clickAttr = clickable ? `onclick="jumpFromNavigator(${q.id})"` : "";
+            const cursorClass = clickable ? "cursor-pointer" : "cursor-default";
+
+            return `
+                <button type="button" ${clickAttr} ${!clickable ? "disabled" : ""}
+                    class="relative h-10 rounded-lg border text-sm transition-all flex items-center justify-center ${cellStyle} ${cursorClass}"
+                    title="Câu ${q.id} (${q.questionType})${isBookmarked ? ' • Đã bookmark' : ''}">
+                    <span>${q.id}</span>
+                    ${isBookmarked ? `<span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-amber-400 border-2 border-white shadow-sm" title="Đã đánh dấu"></span>` : ""}
+                </button>
+            `;
+        }).join("");
+
+        // Voice dropdown options
+        const voiceOptionsHtml = `
+            <option value="auto" ${AppState.voiceMode === "auto" ? "selected" : ""}>Tự động luân phiên (Chuẩn hội thoại TOEIC)</option>
+            ${AppState.englishVoices.map(v => `<option value="${escapeHtml(v.voiceURI)}" ${AppState.voiceMode === v.voiceURI ? "selected" : ""}>${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join("")}
+        `;
+
+        const speedOptionsHtml = SPEED_OPTIONS.map(s => `
+            <option value="${s.value}" ${currentSpeed === s.value ? "selected" : ""}>${s.label}</option>
+        `).join("");
+
+        left.innerHTML = `
+            <div class="p-5 space-y-6">
+                <!-- Question Navigator -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-1 h-4 bg-blue-600 rounded-full"></span>
+                            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Question Navigator (7–31)</h2>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-600">${Object.keys(AppState.answers).length}/25 đã làm</span>
+                    </div>
+
+                    <div class="grid grid-cols-5 gap-2">
+                        ${navCellsHtml}
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap gap-x-3.5 gap-y-1.5 text-[11px] text-slate-500 font-medium">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-slate-200 border border-slate-300"></span>Chưa làm</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-blue-600"></span>Đang làm</span>
+                        ${isTest
+                            ? `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-navy-800"></span>Đã chọn</span>`
+                            : `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span>Đúng</span>
+                               <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-red-500"></span>Sai</span>`
+                        }
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Bookmark</span>
+                    </div>
+                </div>
+
+                <!-- Audio & Voice Settings -->
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-navy-900 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                            Cài đặt Audio (Web Speech)
+                        </h3>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${AppState.englishVoices.length ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}">
+                            ${AppState.englishVoices.length ? `${AppState.englishVoices.length} giọng EN` : "Mặc định"}
+                        </span>
+                    </div>
+
+                    <div>
+                        <label for="speed-select" class="block text-xs font-semibold text-slate-600 mb-1">
+                            Tốc độ đọc (${isTest ? "Test Mode" : "Practice Mode"})
+                        </label>
+                        <select id="speed-select" onchange="changeSpeed(this.value)" ${AppState.testStarted ? "disabled" : ""}
+                            class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-100 disabled:text-slate-400">
+                            ${speedOptionsHtml}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="voice-select" class="block text-xs font-semibold text-slate-600 mb-1">Giọng đọc tiếng Anh</label>
+                        <select id="voice-select" onchange="changeVoiceMode(this.value)" ${AppState.testStarted ? "disabled" : ""}
+                            class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-100 disabled:text-slate-400">
+                            ${voiceOptionsHtml}
+                        </select>
+                    </div>
+
+                    ${(AppState.view === "practice" || AppState.view === "test") && activeQ ? `
+                        <div class="text-[11px] text-slate-500 bg-white rounded-xl p-2.5 border border-slate-200/70 space-y-1">
+                            <div class="flex justify-between gap-2"><span>Câu hỏi (Q${activeQ.id}):</span><strong class="text-slate-700 truncate">${escapeHtml(voicePreview.qLabel)}</strong></div>
+                            <div class="flex justify-between gap-2"><span>Phương án (A–C):</span><strong class="text-slate-700 truncate">${escapeHtml(voicePreview.rLabel)}</strong></div>
+                        </div>
+                    ` : ""}
+                </div>
+
+                <!-- Quick Practice Tips -->
+                <div class="bg-blue-50/70 rounded-2xl p-4 border border-blue-100 text-xs text-slate-700 space-y-2">
+                    <h4 class="font-bold text-navy-900 uppercase tracking-wide flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Chiến thuật Part 2 (When &amp; Where)
+                    </h4>
+                    <ul class="space-y-1.5 list-disc pl-4 leading-relaxed text-slate-600">
+                        <li>Tập trung tuyệt đối vào <strong>từ để hỏi đầu câu</strong> (When / Where) và động từ chính.</li>
+                        <li>Loại ngay các phương án bắt đầu bằng <strong>Yes / No</strong>.</li>
+                        <li>Cẩn thận <strong>bẫy lặp từ</strong> và <strong>từ gần âm</strong> (copy/coffee, personnel/personal, hire/higher).</li>
+                        <li>Từ câu 19–31, chú ý các <strong>đáp án gián tiếp</strong> (suy luận logic hoặc chuyển hướng).</li>
+                    </ul>
+                </div>
+            </div>
+        `;
+    }
+
+    window.jumpFromNavigator = function(qId) {
+        if (AppState.view === "test") return;
+        const idx = AppState.activeQuestionIds.indexOf(qId);
+        if (idx === -1) return;
+        if (AppState.view !== "practice") {
+            AppState.view = "practice";
+        }
+        goToQuestionIndex(idx);
+    };
+
+    function renderRightPanel() {
+        const right = document.getElementById("right-panel");
+        if (!right) return;
+
+        if (AppState.view === "home") {
+            right.innerHTML = renderHomeView();
+        } else if (AppState.view === "practice") {
+            right.innerHTML = renderPracticeView();
+        } else if (AppState.view === "test") {
+            right.innerHTML = renderTestView();
+        } else if (AppState.view === "results") {
+            right.innerHTML = renderResultsView();
+        }
+        updateAudioStatusUI();
+    }
+
+    function renderHomeView() {
+        const answeredCount = Object.keys(AppState.answers).length;
+        const stats = computeStats();
+
+        const historyRows = AppState.scoreHistory.length
+            ? AppState.scoreHistory.slice(0, 5).map(h => `
+                <tr class="border-b border-slate-100 last:border-0 text-sm">
+                    <td class="py-2.5 px-3 text-slate-600">${escapeHtml(h.date)}</td>
+                    <td class="py-2.5 px-3 font-medium text-navy-900">${escapeHtml(h.mode)}</td>
+                    <td class="py-2.5 px-3 font-bold text-blue-700">${h.correct}/${h.total}</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${h.accuracy >= 80 ? "bg-emerald-100 text-emerald-700" : h.accuracy >= 50 ? "bg-blue-100 text-blue-700" : "bg-red-100 text-red-700"}">${h.accuracy}%</span></td>
+                </tr>
+            `).join("")
+            : `<tr><td colspan="4" class="py-6 text-center text-sm text-slate-400">Chưa có lịch sử làm bài. Hãy bắt đầu Practice Mode hoặc Test Mode!</td></tr>`;
+
+        return `
+            <div class="p-5 sm:p-8 max-w-4xl mx-auto space-y-6 animate-fade-in">
+                <!-- Hero Overview Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-gradient-to-r from-navy-900 to-navy-700 p-6 sm:p-7 text-white">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-blue-200 bg-white/10 px-3 py-1 rounded-full mb-3">
+                            ETS Format • Interactive Audio
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Practice Test 01: When &amp; Where Questions</h2>
+                        <p class="text-blue-100 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+                            Hệ thống luyện nghe TOEIC Part 2 chuyên sâu giúp bạn phản xạ nhanh với câu hỏi thời gian &amp; địa điểm, nhận diện các bẫy nhiễu kinh điển và làm chủ đáp án gián tiếp.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 bg-white">
+                        <div class="p-4 text-center">
+                            <p class="text-xs font-semibold text-slate-500 uppercase">Total Questions</p>
+                            <p class="text-xl font-extrabold text-navy-900 mt-1">25</p>
+                        </div>
+                        <div class="p-4 text-center">
+                            <p class="text-xs font-semibold text-slate-500 uppercase">Question Numbers</p>
+                            <p class="text-xl font-extrabold text-navy-900 mt-1">7 – 31</p>
+                        </div>
+                        <div class="p-4 text-center">
+                            <p class="text-xs font-semibold text-slate-500 uppercase">Focus</p>
+                            <p class="text-lg font-extrabold text-blue-700 mt-1">When &amp; Where</p>
+                        </div>
+                        <div class="p-4 text-center">
+                            <p class="text-xs font-semibold text-slate-500 uppercase">Difficulty</p>
+                            <p class="text-lg font-extrabold text-emerald-600 mt-1">Progressive</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two Modes Selection -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Mode 1 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-blue-400 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700 uppercase">Mode 1</span>
+                                <span class="text-xs font-semibold text-slate-500">Mặc định 0.8x</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-navy-900">Practice Mode</h3>
+                            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                                Luyện nghe từng câu không giới hạn lượt nghe lại. Chấm điểm ngay khi chọn đáp án, hỗ trợ nghe riêng Câu hỏi / A / B / C, mở Transcript, Bản dịch, Giải thích bẫy và Từ vựng.
+                            </p>
+                        </div>
+                        <div class="mt-6 flex flex-wrap gap-2.5">
+                            <button type="button" onclick="startPracticeMode(null, '', false)" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition-colors">
+                                ${answeredCount > 0 ? "Tiếp tục Practice Mode" : "Bắt đầu Practice Mode"}
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mode 2 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-navy-700 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-white uppercase">Mode 2</span>
+                                <span class="text-xs font-semibold text-slate-500">Mặc định 1.0x</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-navy-900">Test Mode</h3>
+                            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                                Mô phỏng kỳ thi thực tế: phát Directions tiếng Anh, tự động chạy liên tục câu 7–31, mỗi câu nghe 1 lần kèm đồng hồ đếm ngược 5 giây sau phương án C. Chấm điểm sau câu 31.
+                            </p>
+                        </div>
+                        <div class="mt-6">
+                            <button type="button" onclick="handleNavSwitch('test')" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition-colors">
+                                Vào phòng thi Test Mode
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Filter Practice (Bookmarks / Mistakes) -->
+                ${(AppState.wrongHistory.length > 0 || AppState.bookmarks.length > 0) ? `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h4 class="font-bold text-sm text-navy-900">Ôn tập nhanh theo tiến độ đã lưu</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Tập trung xử lý các câu hay sai hoặc câu đã đánh dấu.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            ${AppState.wrongHistory.length > 0 ? `
+                                <button type="button" onclick="startPracticeMode([...AppState.wrongHistory], 'Ôn tập câu từng làm sai', true)" class="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition-colors">
+                                    Luyện ${AppState.wrongHistory.length} câu sai
+                                </button>
+                            ` : ""}
+                            ${AppState.bookmarks.length > 0 ? `
+                                <button type="button" onclick="reviewBookmarkedQuestions()" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition-colors">
+                                    Xem ${AppState.bookmarks.length} câu Bookmark
+                                </button>
+                            ` : ""}
+                        </div>
+                    </div>
+                ` : ""}
+
+                <!-- Score History -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                        <h3 class="font-bold text-sm text-navy-900 uppercase tracking-wide">Lịch sử làm bài gần đây</h3>
+                        ${answeredCount > 0 ? `<span class="text-xs font-semibold text-blue-700">Phiên hiện tại: ${stats.correct}/${answeredCount} đúng</span>` : ""}
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
+                                    <th class="py-2.5 px-3 font-semibold">Thời gian</th>
+                                    <th class="py-2.5 px-3 font-semibold">Chế độ</th>
+                                    <th class="py-2.5 px-3 font-semibold">Điểm</th>
+                                    <th class="py-2.5 px-3 font-semibold">Độ chính xác</th>
+                                </tr>
+                            </thead>
+                            <tbody>${historyRows}</tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderPracticeView() {
+        const q = getCurrentQuestion();
+        if (!q) return `<div class="p-8 text-center text-slate-500">Không có câu hỏi nào.</div>`;
+
+        const userAns = AppState.answers[q.id];
+        const isAnswered = Boolean(userAns);
+        const isBookmarked = AppState.bookmarks.includes(q.id);
+        const qNumPadded = String(q.id).padStart(2, "0");
+
+        const optionButtonsHtml = ["A", "B", "C"].map(letter => {
+            let btnClass = "bg-white border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 text-slate-800";
+            let badgeClass = "bg-slate-100 text-slate-700 border-slate-300";
+            let statusIcon = "";
+
+            if (isAnswered) {
+                if (letter === q.correctAnswer) {
+                    btnClass = "bg-emerald-50 border-emerald-500 text-emerald-900 ring-1 ring-emerald-200";
+                    badgeClass = "bg-emerald-600 text-white border-emerald-600";
+                    statusIcon = `<span class="ml-auto inline-flex items-center gap-1 text-emerald-700 font-bold text-sm">✓ Đáp án đúng</span>`;
+                } else if (letter === userAns && userAns !== q.correctAnswer) {
+                    btnClass = "bg-red-50 border-red-500 text-red-900 ring-1 ring-red-200";
+                    badgeClass = "bg-red-600 text-white border-red-600";
+                    statusIcon = `<span class="ml-auto inline-flex items-center gap-1 text-red-600 font-bold text-sm">✕ Bạn đã chọn</span>`;
+                } else {
+                    btnClass = "bg-slate-50/60 border-slate-200 text-slate-400 opacity-75";
+                    badgeClass = "bg-slate-200 text-slate-500 border-slate-200";
+                }
+            }
+
+            return `
+                <button type="button" onclick="selectOption('${letter}')" ${isAnswered ? "disabled" : ""}
+                    class="w-full flex items-center gap-4 p-4 rounded-2xl border-2 transition-all text-left ${btnClass} ${isAnswered ? "cursor-default" : "cursor-pointer active:scale-[0.99]"}">
+                    <span class="w-10 h-10 rounded-xl border font-extrabold text-base flex items-center justify-center shrink-0 ${badgeClass}">
+                        ${letter}
+                    </span>
+                    <span class="font-semibold text-base">Option ${letter}</span>
+                    ${statusIcon}
+                </button>
+            `;
+        }).join("");
+
+        // Transcript + Translation + Explanation + Distractor + Vocabulary
+        const canShowReview = isAnswered || AppState.showTranscript || AppState.showExplanation;
+
+        const transcriptSectionHtml = AppState.showTranscript ? renderTranscriptBlock(q) : "";
+        const explanationSectionHtml = AppState.showExplanation ? renderExplanationBlock(q, userAns) : "";
+        const vocabSectionHtml = (isAnswered || AppState.showTranscript || AppState.showExplanation) ? renderVocabBlock(q) : "";
+
+        return `
+            <div class="p-4 sm:p-6 lg:p-8 max-w-3xl mx-auto space-y-5 animate-fade-in">
+                ${AppState.reviewFilterLabel ? `
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl px-4 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm text-blue-900">
+                        <span>Đang trong chế độ: <strong>${escapeHtml(AppState.reviewFilterLabel)}</strong> (${AppState.currentIndex + 1}/${AppState.activeQuestionIds.length})</span>
+                        <button type="button" onclick="startPracticeMode(null, '', false)" class="text-blue-700 hover:underline font-bold">Về đủ 25 câu</button>
+                    </div>
+                ` : ""}
+
+                <!-- Question Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <!-- Top Bar -->
+                    <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-3 py-1 rounded-lg bg-navy-900 text-white font-extrabold text-xs sm:text-sm tracking-wide">
+                                QUESTION ${qNumPadded} / 31
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-bold text-xs">
+                                ${q.difficulty}
+                            </span>
+                            ${isAnswered ? `
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 font-semibold text-xs">
+                                    ${q.questionType} • ${q.responseType}
+                                </span>
+                            ` : ""}
+                        </div>
+                        <button type="button" onclick="toggleBookmark(${q.id})"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors ${isBookmarked ? "bg-amber-50 border-amber-300 text-amber-700" : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"}">
+                            <svg class="w-4 h-4 ${isBookmarked ? "fill-amber-400 text-amber-500" : ""}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                            </svg>
+                            ${isBookmarked ? "Đã Bookmark" : "Bookmark"}
+                        </button>
+                    </div>
+
+                    <!-- Audio Player Box -->
+                    <div class="p-5 sm:p-6 space-y-5">
+                        <div class="bg-navy-900 text-white rounded-2xl p-4 sm:p-5 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <button type="button" id="btn-play-main" onclick="togglePlayPausePractice()"
+                                        class="w-12 h-12 rounded-xl bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shadow-md transition-colors shrink-0"
+                                        title="Play / Pause (Space)">
+                                        <span id="play-main-icon">▶</span>
+                                    </button>
+                                    <div>
+                                        <p class="text-sm font-bold" id="audio-status-title">Nhấn Play để nghe câu hỏi &amp; 3 phương án</p>
+                                        <p class="text-xs text-blue-200 mt-0.5" id="audio-status-sub">Tốc độ: ${AppState.practiceSpeed}x • Phím tắt Space / R</p>
+                                    </div>
+                                </div>
+
+                                <!-- Animated Equalizer when playing -->
+                                <div id="audio-equalizer" class="hidden items-end gap-1 h-7 px-2">
+                                    <span class="sound-bar w-1 h-5 bg-blue-400 rounded-full"></span>
+                                    <span class="sound-bar w-1 h-7 bg-sky-300 rounded-full"></span>
+                                    <span class="sound-bar w-1 h-4 bg-blue-400 rounded-full"></span>
+                                    <span class="sound-bar w-1 h-6 bg-sky-300 rounded-full"></span>
+                                    <span class="sound-bar w-1 h-5 bg-blue-400 rounded-full"></span>
+                                </div>
+                            </div>
+
+                            <!-- Segment Replay Controls -->
+                            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-white/10">
+                                <button type="button" onclick="replaySegment('all')" class="replay-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors">
+                                    ↺ Replay All
+                                </button>
+                                <button type="button" onclick="replaySegment('question')" class="replay-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors">
+                                    Replay Question
+                                </button>
+                                <button type="button" onclick="replaySegment('A')" class="replay-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors">
+                                    Replay A
+                                </button>
+                                <button type="button" onclick="replaySegment('B')" class="replay-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors">
+                                    Replay B
+                                </button>
+                                <button type="button" onclick="replaySegment('C')" class="replay-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors">
+                                    Replay C
+                                </button>
+                                <button type="button" onclick="stopAudio()" class="ml-auto px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-100 text-xs font-semibold transition-colors">
+                                    ■ Stop
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Listening Prompt (NO TEXT SHOWN!) -->
+                        <div class="text-center py-1">
+                            <p class="text-sm sm:text-base font-medium text-slate-600">
+                                Listen carefully and select the best response.
+                            </p>
+                        </div>
+
+                        <!-- Options A, B, C -->
+                        <div class="space-y-3">
+                            ${optionButtonsHtml}
+                        </div>
+
+                        <!-- Result Feedback Banner if answered -->
+                        ${isAnswered ? `
+                            <div class="rounded-xl p-4 border flex flex-wrap items-center justify-between gap-3 ${userAns === q.correctAnswer ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-red-50 border-red-200 text-red-900"}">
+                                <div class="text-sm font-semibold">
+                                    ${userAns === q.correctAnswer
+                                        ? `✓ Chính xác! Bạn đã chọn đúng phương án <strong>${q.correctAnswer}</strong>.`
+                                        : `✕ Chưa chính xác. Bạn chọn <strong>${userAns}</strong>, đáp án đúng là <strong>${q.correctAnswer}</strong>.`
+                                    }
+                                </div>
+                                <button type="button" onclick="retryCurrentQuestion()" class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold shadow-sm transition-colors">
+                                    ↺ Retry Question
+                                </button>
+                            </div>
+                        ` : ""}
+
+                        <!-- Action Controls: Transcript, Explanation, Prev/Next -->
+                        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="toggleTranscript()"
+                                    class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors ${AppState.showTranscript ? "bg-blue-600 text-white border-blue-600" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"}">
+                                    ${AppState.showTranscript ? "Ẩn Transcript" : "Hiện Transcript"}
+                                </button>
+                                <button type="button" onclick="toggleExplanation()"
+                                    class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors ${AppState.showExplanation ? "bg-navy-900 text-white border-navy-900" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"}">
+                                    ${AppState.showExplanation ? "Ẩn Giải thích" : "Hiện Giải thích"}
+                                </button>
+                            </div>
+
+                            <div class="flex items-center gap-2 ml-auto">
+                                <button type="button" onclick="prevQuestion()" ${AppState.currentIndex === 0 ? "disabled" : ""}
+                                    class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                                    ← Previous
+                                </button>
+                                ${AppState.currentIndex < AppState.activeQuestionIds.length - 1
+                                    ? `<button type="button" onclick="nextQuestion()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">Next Question →</button>`
+                                    : `<button type="button" onclick="finishPracticeSession()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">Hoàn thành &amp; Xem kết quả</button>`
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expandable Review Blocks -->
+                ${transcriptSectionHtml}
+                ${explanationSectionHtml}
+                ${vocabSectionHtml}
+            </div>
+        `;
+    }
+
+    function renderTranscriptBlock(q) {
+        const qHighlighted = highlightWords(q.question, q.keywords, "kw-highlight");
+        const renderOptLine = (letter) => {
+            const isCorrect = letter === q.correctAnswer;
+            const trapInfo = q.distractorAnalysis && q.distractorAnalysis[letter];
+            const optHtml = !isCorrect && trapInfo && trapInfo.trapWords
+                ? highlightWords(q.options[letter], trapInfo.trapWords, "trap-highlight")
+                : escapeHtml(q.options[letter]);
+
+            return `
+                <div class="p-3 rounded-xl border ${isCorrect ? "bg-emerald-50/70 border-emerald-200" : "bg-slate-50/70 border-slate-200/80"}">
+                    <div class="flex items-start gap-2.5">
+                        <span class="font-extrabold text-sm ${isCorrect ? "text-emerald-700" : "text-slate-600"}">(${letter})</span>
+                        <div class="flex-1 text-sm">
+                            <p class="text-slate-900 font-medium">${optHtml}</p>
+                            <p class="text-slate-500 mt-1">${escapeHtml(q.translation[letter])}</p>
+                        </div>
+                        ${isCorrect ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full shrink-0">Đúng</span>` : ""}
+                    </div>
+                </div>
+            `;
+        };
+
+        return `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4 animate-fade-in">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <h3 class="font-bold text-sm uppercase tracking-wider text-navy-900">1 &amp; 2. English Transcript &amp; Vietnamese Translation</h3>
+                    <div class="flex items-center gap-2 text-[11px]">
+                        <span class="kw-highlight">Từ khóa câu hỏi</span>
+                        <span class="trap-highlight">Từ gây nhiễu</span>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100">
+                    <p class="text-xs font-bold uppercase text-blue-700 mb-1">Question ${q.id}</p>
+                    <p class="text-base text-slate-900 font-medium">${qHighlighted}</p>
+                    <p class="text-sm text-slate-600 mt-1">${escapeHtml(q.translation.question)}</p>
+                </div>
+
+                <div class="space-y-2.5">
+                    ${renderOptLine("A")}
+                    ${renderOptLine("B")}
+                    ${renderOptLine("C")}
+                </div>
+            </div>
+        `;
+    }
+
+    function renderExplanationBlock(q, userAns) {
+        const distractorsHtml = ["A", "B", "C"]
+            .filter(l => l !== q.correctAnswer)
+            .map(l => {
+                const d = q.distractorAnalysis[l];
+                if (!d) return "";
+                const isUserPicked = userAns === l;
+                return `
+                    <div class="p-3.5 rounded-xl border ${isUserPicked ? "bg-red-50 border-red-300" : "bg-slate-50 border-slate-200"}">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="font-bold text-sm text-red-700">${l} – Sai:</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">${escapeHtml(d.trapType)}</span>
+                            <span class="text-xs text-slate-500">(${escapeHtml(d.trapLabel)})</span>
+                            ${isUserPicked ? `<span class="ml-auto text-[11px] font-bold text-red-700 uppercase">Bạn đã chọn nhầm</span>` : ""}
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(d.detail)}</p>
+                    </div>
+                `;
+            }).join("");
+
+        return `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5 animate-fade-in">
+                <div>
+                    <h3 class="font-bold text-sm uppercase tracking-wider text-emerald-700 mb-2.5 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                        3. Correct Answer Explanation (Đáp án đúng: ${q.correctAnswer})
+                    </h3>
+                    <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-sm text-slate-800 leading-relaxed">
+                        <span class="inline-block mb-1.5 px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-xs">
+                            Loại phản hồi: ${q.responseType}
+                        </span>
+                        <p>${escapeHtml(q.explanation)}</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-sm uppercase tracking-wider text-red-700 mb-2.5 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                        4. Distractor Analysis (Phân tích phương án nhiễu)
+                    </h3>
+                    <div class="space-y-2.5">
+                        ${distractorsHtml}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderVocabBlock(q) {
+        if (!q.vocabulary || !q.vocabulary.length) return "";
+        const rows = q.vocabulary.map(v => `
+            <tr class="border-b border-slate-100 last:border-0 text-sm">
+                <td class="py-2.5 px-3 font-bold text-navy-900">
+                    ${escapeHtml(v.word)} <span class="font-normal text-slate-500 text-xs">(${escapeHtml(v.pos)})</span>
+                </td>
+                <td class="py-2.5 px-3 font-mono text-xs text-blue-700">${escapeHtml(v.ipa)}</td>
+                <td class="py-2.5 px-3 text-slate-700">${escapeHtml(v.meaning)}</td>
+                <td class="py-2.5 px-3 text-right">
+                    <button type="button" onclick="speakVocabWord('${escapeHtml(v.word).replace(/'/g, "\\'")}')"
+                        class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 transition-colors"
+                        title="Nghe phát âm từ ${escapeHtml(v.word)}">
+                        🔊
+                    </button>
+                </td>
+            </tr>
+        `).join("");
+
+        return `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden animate-fade-in">
+                <button type="button" onclick="toggleVocabSection()" class="w-full px-5 py-3.5 flex items-center justify-between bg-slate-50/80 hover:bg-slate-100/80 transition-colors">
+                    <span class="font-bold text-sm uppercase tracking-wider text-navy-900">
+                        Vocabulary Review (${q.vocabulary.length} từ trọng tâm)
+                    </span>
+                    <span class="text-xs font-bold text-blue-700">${AppState.showVocab ? "Thu gọn ▲" : "Mở rộng ▼"}</span>
+                </button>
+                ${AppState.showVocab ? `
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-xs uppercase text-slate-500 border-y border-slate-200">
+                                    <th class="py-2 px-3 font-semibold">Vocabulary</th>
+                                    <th class="py-2 px-3 font-semibold">IPA</th>
+                                    <th class="py-2 px-3 font-semibold">Meaning</th>
+                                    <th class="py-2 px-3 font-semibold text-right">Audio</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rows}</tbody>
+                        </table>
+                    </div>
+                ` : ""}
+            </div>
+        `;
+    }
+
+    function renderTestView() {
+        if (!AppState.testStarted) {
+            return `
+                <div class="p-5 sm:p-8 max-w-2xl mx-auto animate-fade-in">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="bg-navy-900 text-white p-6">
+                            <span class="px-3 py-1 rounded-full bg-blue-500/25 border border-blue-400/30 text-blue-200 text-xs font-bold uppercase">Mode 2 • Simulation</span>
+                            <h2 class="text-2xl font-extrabold mt-3">TOEIC Listening Part 2 – Test Mode</h2>
+                            <p class="text-blue-100 text-sm mt-1.5">Mô phỏng quy trình làm bài liên tục từ câu 7 đến câu 31.</p>
+                        </div>
+                        <div class="p-6 space-y-5">
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-sm space-y-2 text-slate-700">
+                                <p class="font-bold text-navy-900">Quy định phòng thi mô phỏng:</p>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li>Hệ thống sẽ đọc phần <strong>Directions</strong> bằng tiếng Anh trước khi bắt đầu câu 7.</li>
+                                    <li>Mỗi câu hỏi và 3 phương án A, B, C chỉ phát <strong>duy nhất 1 lần</strong> ở tốc độ mặc định <strong>${AppState.testSpeed}x</strong>.</li>
+                                    <li>Sau khi đọc xong phương án C, bạn có <strong>5 giây đếm ngược</strong> để chọn hoặc đổi đáp án. Hết giờ hệ thống tự chuyển câu.</li>
+                                    <li>Không hiển thị transcript, không hiển thị đúng/sai, không nghe lại và không quay lại câu trước.</li>
+                                    <li>Sau khi hoàn tất câu 31, hệ thống tự động chấm điểm và mở Dashboard phân tích.</li>
+                                </ul>
+                            </div>
+
+                            <p class="text-xs text-slate-500 italic bg-blue-50/70 border border-blue-100 rounded-xl p-3">
+                                Lưu ý: Khoảng thời gian 5 giây sau phương án C là thiết lập luyện thi của website, không phải thời gian cố định chính thức của ETS.
+                            </p>
+
+                            <button type="button" onclick="startTestModeExam()" class="w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-base shadow-md transition-colors">
+                                ▶ Bắt đầu làm bài thi (25 câu)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        const q = getCurrentQuestion();
+        const userAns = q ? AppState.answers[q.id] : null;
+        const qNumPadded = q ? String(q.id).padStart(2, "0") : "07";
+        const isDirections = AppState.playingSegment === "directions";
+
+        const optionButtonsHtml = ["A", "B", "C"].map(letter => {
+            const isSelected = userAns === letter;
+            return `
+                <button type="button" onclick="selectOption('${letter}')" ${isDirections ? "disabled" : ""}
+                    class="w-full flex items-center gap-4 p-4 rounded-2xl border-2 transition-all text-left ${isSelected ? "bg-blue-50 border-blue-600 text-navy-900 ring-2 ring-blue-100" : "bg-white border-slate-200 hover:border-blue-400 text-slate-800"} ${isDirections ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}">
+                    <span class="w-10 h-10 rounded-xl border font-extrabold text-base flex items-center justify-center shrink-0 ${isSelected ? "bg-blue-600 text-white border-blue-600" : "bg-slate-100 text-slate-700 border-slate-300"}">
+                        ${letter}
+                    </span>
+                    <span class="font-semibold text-base">Option ${letter}</span>
+                    ${isSelected ? `<span class="ml-auto text-xs font-bold text-blue-700 uppercase">Đã chọn</span>` : ""}
+                </button>
+            `;
+        }).join("");
+
+        return `
+            <div class="p-4 sm:p-6 lg:p-8 max-w-3xl mx-auto space-y-5 animate-fade-in">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="px-5 py-4 border-b border-slate-100 bg-navy-900 text-white flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-200">TEST MODE IN PROGRESS</span>
+                            <h2 class="text-lg font-extrabold">${isDirections ? "DIRECTIONS" : `QUESTION ${qNumPadded} / 31`}</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
+                                Câu ${AppState.currentIndex + 1} / ${AppState.activeQuestionIds.length}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 space-y-5">
+                        <!-- Live Status Indicator -->
+                        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div id="audio-equalizer" class="flex items-end gap-1 h-6">
+                                    <span class="sound-bar w-1 h-4 bg-blue-600 rounded-full"></span>
+                                    <span class="sound-bar w-1 h-6 bg-blue-500 rounded-full"></span>
+                                    <span class="sound-bar w-1 h-3 bg-blue-600 rounded-full"></span>
+                                    <span class="sound-bar w-1 h-5 bg-blue-500 rounded-full"></span>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-navy-900" id="audio-status-title">Đang phát âm thanh...</p>
+                                    <p class="text-xs text-slate-500" id="audio-status-sub">Không thể tua lại hoặc tạm dừng trong Test Mode</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-bold text-slate-500">${AppState.testSpeed}x</span>
+                        </div>
+
+                        <!-- 5-Second Countdown Bar -->
+                        <div id="test-countdown-wrapper" class="${AppState.playingSegment === "countdown" ? "" : "opacity-40"} transition-opacity">
+                            <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+                                <span class="text-slate-600">Thời gian chọn đáp án (5 giây sau phương án C)</span>
+                                <span id="test-countdown-text" class="text-blue-700 font-mono text-sm">
+                                    ${AppState.playingSegment === "countdown" ? (AppState.testCountdownMs / 1000).toFixed(1) + "s" : "Đang chờ..."}
+                                </span>
+                            </div>
+                            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                                <div id="test-countdown-bar" class="h-full bg-blue-600 transition-all duration-75 rounded-full" style="width: ${AppState.playingSegment === "countdown" ? (AppState.testCountdownMs / 5000) * 100 : 100}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="text-center py-1">
+                            <p class="text-sm sm:text-base font-medium text-slate-600">
+                                ${isDirections
+                                    ? "Listen to the directions carefully. Question 7 will begin automatically."
+                                    : "Listen carefully and select the best response."
+                                }
+                            </p>
+                        </div>
+
+                        <!-- Options -->
+                        <div class="space-y-3">
+                            ${optionButtonsHtml}
+                        </div>
+
+                        <div class="pt-2 flex items-center justify-between text-xs text-slate-500">
+                            <span>Phím tắt: <strong>A/1</strong>, <strong>B/2</strong>, <strong>C/3</strong> để chọn nhanh.</span>
+                            <button type="button" onclick="handleNavSwitch('home')" class="text-red-600 hover:underline font-semibold">Dừng bài thi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderResultsView() {
+        const ids = currentTest.questions.map(q => q.id);
+        const stats = computeStats(ids);
+
+        const whenAcc = stats.when.total ? Math.round((stats.when.correct / stats.when.total) * 100) : 0;
+        const whereAcc = stats.where.total ? Math.round((stats.where.correct / stats.where.total) * 100) : 0;
+
+        const whenDirectAcc = stats.when.directTotal ? Math.round((stats.when.directCorrect / stats.when.directTotal) * 100) : 0;
+        const whenIndirectAcc = stats.when.indirectTotal ? Math.round((stats.when.indirectCorrect / stats.when.indirectTotal) * 100) : 0;
+        const whereDirectAcc = stats.where.directTotal ? Math.round((stats.where.directCorrect / stats.where.directTotal) * 100) : 0;
+        const whereIndirectAcc = stats.where.indirectTotal ? Math.round((stats.where.indirectCorrect / stats.where.indirectTotal) * 100) : 0;
+
+        // SVG Donut math
+        const radius = 52;
+        const circumference = 2 * Math.PI * radius;
+        const dashOffset = circumference - (stats.accuracy / 100) * circumference;
+
+        // Trap stats based strictly on actual wrong answers selected
+        const trapEntries = Object.entries(stats.traps).sort((a, b) => b[1] - a[1]);
+        const trapsHtml = trapEntries.length
+            ? trapEntries.map(([trapType, count]) => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-red-50/70 border border-red-100">
+                    <div>
+                        <p class="font-bold text-sm text-red-900">${escapeHtml(trapType)}</p>
+                        <p class="text-xs text-red-700/80">${escapeHtml(TRAP_META[trapType] || "")}</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-red-600 text-white font-extrabold text-xs">
+                        ${count} ${count === 1 ? "mistake" : "mistakes"}
+                    </span>
+                </div>
+            `).join("")
+            : `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600 text-center">
+                ${stats.incorrect === 0 && stats.correct > 0
+                    ? "Xuất sắc! Bạn chưa mắc bẫy nhiễu nào trong các câu đã trả lời."
+                    : "Chưa có dữ liệu lỗi sai để thống kê loại bẫy. Hãy làm bài để hệ thống ghi nhận chính xác."}
+               </div>`;
+
+        return `
+            <div class="p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto space-y-6 animate-fade-in">
+                <!-- Header Summary -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <!-- Donut Chart -->
+                        <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+                            <svg class="w-full h-full -rotate-90" viewBox="0 0 128 128">
+                                <circle cx="64" cy="64" r="${radius}" fill="none" stroke="#e2e8f0" stroke-width="12"/>
+                                <circle cx="64" cy="64" r="${radius}" fill="none" stroke="${stats.accuracy >= 80 ? "#10b981" : stats.accuracy >= 50 ? "#2563eb" : "#ef4444"}"
+                                    stroke-width="12" stroke-linecap="round"
+                                    stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}"/>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                <span class="text-2xl font-extrabold text-navy-900">${stats.accuracy}%</span>
+                                <span class="text-[11px] font-semibold text-slate-500 uppercase">Accuracy</span>
+                            </div>
+                        </div>
+
+                        <!-- Key Metrics Grid -->
+                        <div class="flex-1 w-full">
+                            <h2 class="text-xl font-extrabold text-navy-900">Results Dashboard</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Practice Test 01 | When &amp; Where Questions • Tổng thời gian: <strong>${formatDuration(AppState.elapsedSeconds)}</strong></p>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                                    <p class="text-[11px] font-semibold text-slate-500 uppercase">Total</p>
+                                    <p class="text-xl font-extrabold text-navy-900">${stats.total}</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
+                                    <p class="text-[11px] font-semibold text-emerald-700 uppercase">Correct</p>
+                                    <p class="text-xl font-extrabold text-emerald-700">${stats.correct}</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-red-50 border border-red-200 text-center">
+                                    <p class="text-[11px] font-semibold text-red-700 uppercase">Incorrect</p>
+                                    <p class="text-xl font-extrabold text-red-700">${stats.incorrect}</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-center">
+                                    <p class="text-[11px] font-semibold text-slate-600 uppercase">Unanswered</p>
+                                    <p class="text-xl font-extrabold text-slate-700">${stats.unanswered}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- When vs Where & Direct vs Indirect Breakdown -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+                        <h3 class="font-bold text-sm uppercase tracking-wider text-navy-900">Phân tích theo dạng câu hỏi</h3>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span class="text-slate-700">When Accuracy (${stats.when.correct}/${stats.when.total})</span>
+                                <span class="text-blue-700">${whenAcc}%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-600 rounded-full" style="width: ${whenAcc}%"></div>
+                            </div>
+                            <div class="mt-2 grid grid-cols-2 gap-2 text-xs">
+                                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                                    <span class="text-slate-500 block">When – Direct</span>
+                                    <strong class="text-slate-800">${stats.when.directCorrect}/${stats.when.directTotal} (${whenDirectAcc}%)</strong>
+                                </div>
+                                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                                    <span class="text-slate-500 block">When – Indirect</span>
+                                    <strong class="text-slate-800">${stats.when.indirectCorrect}/${stats.when.indirectTotal} (${whenIndirectAcc}%)</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100">
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span class="text-slate-700">Where Accuracy (${stats.where.correct}/${stats.where.total})</span>
+                                <span class="text-navy-800">${whereAcc}%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-navy-800 rounded-full" style="width: ${whereAcc}%"></div>
+                            </div>
+                            <div class="mt-2 grid grid-cols-2 gap-2 text-xs">
+                                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                                    <span class="text-slate-500 block">Where – Direct</span>
+                                    <strong class="text-slate-800">${stats.where.directCorrect}/${stats.where.directTotal} (${whereDirectAcc}%)</strong>
+                                </div>
+                                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                                    <span class="text-slate-500 block">Where – Indirect</span>
+                                    <strong class="text-slate-800">${stats.where.indirectCorrect}/${stats.where.indirectTotal} (${whereIndirectAcc}%)</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Distractor Trap Statistics -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3.5">
+                        <div>
+                            <h3 class="font-bold text-sm uppercase tracking-wider text-navy-900">Thống kê bẫy nhiễu đã mắc phải</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Dựa trên chính các phương án sai bạn đã lựa chọn.</p>
+                        </div>
+                        <div class="space-y-2.5">
+                            ${trapsHtml}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Hành động tiếp theo</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <button type="button" onclick="reviewAllQuestions()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition-colors">
+                            Review All Questions
+                        </button>
+                        <button type="button" onclick="reviewIncorrectAnswers()" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold transition-colors">
+                            Review Incorrect Answers
+                        </button>
+                        <button type="button" onclick="practiceIncorrectAgain()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold transition-colors">
+                            Practice Incorrect Again
+                        </button>
+                        <button type="button" onclick="reviewBookmarkedQuestions()" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-sm font-bold transition-colors">
+                            Review Bookmarked (${AppState.bookmarks.length})
+                        </button>
+                        <button type="button" onclick="restartFullTest()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-bold transition-colors">
+                            Restart Test
+                        </button>
+                        <button type="button" onclick="handleNavSwitch('home')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition-colors">
+                            Back to Homepage
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function updateAudioStatusUI() {
+        const titleEl = document.getElementById("audio-status-title");
+        const iconEl = document.getElementById("play-main-icon");
+        const eqEl = document.getElementById("audio-equalizer");
+
+        const segmentMap = {
+            directions: "Đang phát Directions...",
+            number: "Đang đọc số thứ tự câu hỏi...",
+            question: "Đang đọc Câu hỏi (Question)...",
+            A: "Đang đọc Phương án A...",
+            B: "Đang đọc Phương án B...",
+            C: "Đang đọc Phương án C...",
+            vocab: "Đang phát âm từ vựng...",
+            countdown: "Hết audio – Chọn đáp án trong 5 giây!"
+        };
+
+        if (titleEl) {
+            if (AppState.isPaused) {
+                titleEl.textContent = "Đã tạm dừng (Paused)";
+            } else if (AppState.playingSegment && segmentMap[AppState.playingSegment]) {
+                titleEl.textContent = segmentMap[AppState.playingSegment];
+            } else if (AppState.view === "test") {
+                titleEl.textContent = "Đang chuẩn bị câu tiếp theo...";
+            } else {
+                titleEl.textContent = "Nhấn Play để nghe câu hỏi & 3 phương án";
+            }
+        }
+
+        if (iconEl) {
+            iconEl.textContent = (AppState.isPlaying && !AppState.isPaused) ? "❚❚" : "▶";
+        }
+
+        if (eqEl) {
+            if (AppState.isPlaying && !AppState.isPaused) {
+                eqEl.classList.remove("hidden");
+                eqEl.classList.add("flex");
+            } else {
+                eqEl.classList.add("hidden");
+                eqEl.classList.remove("flex");
+            }
+        }
+    }
+
+    function updateCountdownBarUI(remainingMs, totalMs) {
+        const wrapper = document.getElementById("test-countdown-wrapper");
+        const text = document.getElementById("test-countdown-text");
+        const bar = document.getElementById("test-countdown-bar");
+        if (wrapper) wrapper.classList.remove("opacity-40");
+        if (text) text.textContent = `${(remainingMs / 1000).toFixed(1)}s`;
+        if (bar) {
+            const pct = Math.max(0, Math.min(100, (remainingMs / totalMs) * 100));
+            bar.style.width = `${pct}%`;
+            if (remainingMs <= 1500) {
+                bar.classList.remove("bg-blue-600");
+                bar.classList.add("bg-red-500");
+            } else {
+                bar.classList.remove("bg-red-500");
+                bar.classList.add("bg-blue-600");
+            }
+        }
+    }
+
+    function renderAll() {
+        renderNavTabs();
+        renderLeftPanel();
+        renderRightPanel();
+    }
+
+    // =========================================================================
+    // 8. MODALS, TOASTS, NOTE PANEL & RESIZER
+    // =========================================================================
+    window.openModal = function(id) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.classList.remove("hidden");
+            el.classList.add("flex");
+        }
+    };
+
+    window.closeModal = function(id) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.classList.add("hidden");
+            el.classList.remove("flex");
+        }
+    };
+
+    function showToast(message, type = "info") {
+        const container = document.getElementById("toast-container");
+        if (!container) return;
+        const colors = {
+            info: "bg-navy-900 text-white",
+            success: "bg-emerald-600 text-white",
+            error: "bg-red-600 text-white"
+        };
+        const toast = document.createElement("div");
+        toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold animate-fade-in ${colors[type] || colors.info}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = "0";
+            toast.style.transition = "opacity 0.25s ease";
+            setTimeout(() => toast.remove(), 250);
+        }, 2800);
+    }
+
+    // Note Panel
+    window.openNotePanel = function() {
+        document.getElementById("note-panel").classList.remove("translate-x-full");
+        document.getElementById("note-overlay").classList.remove("hidden");
+    };
+    window.closeNotePanel = function() {
+        document.getElementById("note-panel").classList.add("translate-x-full");
+        document.getElementById("note-overlay").classList.add("hidden");
+    };
+
+    function initNotes() {
+        const textarea = document.getElementById("user-notes");
+        if (!textarea) return;
+        const saved = safeGetStorage(NOTES_KEY);
+        if (saved) textarea.value = saved;
+        textarea.addEventListener("input", (e) => {
+            safeSetStorage(NOTES_KEY, e.target.value);
+        });
+    }
+
+    // Split-Panel Resizer (Desktop)
+    function initResizer() {
+        const resizer = document.getElementById("resizer");
+        const leftPanel = document.getElementById("left-panel");
+        const mainContainer = document.getElementById("main-container");
+        if (!resizer || !leftPanel || !mainContainer) return;
+
+        let isDragging = false;
+        resizer.addEventListener("mousedown", () => {
+            if (window.innerWidth < 1024) return;
+            isDragging = true;
+            document.body.classList.add("no-select");
+            document.body.style.cursor = "col-resize";
+        });
+        document.addEventListener("mousemove", (e) => {
+            if (!isDragging) return;
+            const rect = mainContainer.getBoundingClientRect();
+            let pct = ((e.clientX - rect.left) / rect.width) * 100;
+            pct = Math.max(24, Math.min(pct, 52));
+            leftPanel.style.width = `${pct}%`;
+        });
+        document.addEventListener("mouseup", () => {
+            if (!isDragging) return;
+            isDragging = false;
+            document.body.classList.remove("no-select");
+            document.body.style.cursor = "";
+        });
+        window.addEventListener("resize", () => {
+            if (window.innerWidth < 1024) {
+                leftPanel.style.width = "";
+            }
+        });
+    }
+
+    // =========================================================================
+    // 9. KEYBOARD SHORTCUTS
+    // =========================================================================
+    function initKeyboardShortcuts() {
+        document.addEventListener("keydown", (e) => {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+            if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+            // Ignore if any modal is open
+            const openModals = ["shortcuts-modal", "reset-modal", "leave-test-modal"].some(id => {
+                const m = document.getElementById(id);
+                return m && !m.classList.contains("hidden");
+            });
+            if (openModals) {
+                if (e.key === "Escape") {
+                    closeModal("shortcuts-modal");
+                    closeModal("reset-modal");
+                    closeModal("leave-test-modal");
+                }
+                return;
+            }
+
+            if (AppState.view !== "practice" && AppState.view !== "test") return;
+
+            const key = e.key.toLowerCase();
+
+            // A/1, B/2, C/3 allowed in both Practice and active Test Mode
+            if (key === "a" || key === "1") {
+                e.preventDefault();
+                selectOption("A");
+                return;
+            }
+            if (key === "b" || key === "2") {
+                e.preventDefault();
+                selectOption("B");
+                return;
+            }
+            if (key === "c" || key === "3") {
+                e.preventDefault();
+                selectOption("C");
+                return;
+            }
+
+            // Strictly disable replay/pause/navigation shortcuts in Test Mode
+            if (AppState.view === "test") {
+                if (e.code === "Space") e.preventDefault();
+                return;
+            }
+
+            // Practice Mode shortcuts
+            if (e.code === "Space") {
+                e.preventDefault(); // Prevent page scrolling
+                togglePlayPausePractice();
+            } else if (key === "r") {
+                e.preventDefault();
+                replaySegment("all");
+            } else if (e.key === "Enter" || e.key === "ArrowRight") {
+                e.preventDefault();
+                nextQuestion();
+            } else if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                prevQuestion();
+            }
+        });
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    window.addEventListener("beforeunload", () => {
+        stopAudio();
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+        initNotes();
+        initResizer();
+        initKeyboardShortcuts();
+        loadProgress();
+        initSpeechEngine();
+        renderAll();
+    });
+    </script>
+</body>
+</html>
